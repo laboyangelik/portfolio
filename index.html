@@ -168,7 +168,7 @@ body:has(#idx.on) header{position:fixed}
 .demo .thumb::after{z-index:1;transition:opacity .3s}.demo:hover .thumb::after,.demo.playing .thumb::after{opacity:0}
 .demo .thumb::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:1;pointer-events:none}
 .demo .desc{margin:10px 0 12px;max-width:60ch;color:var(--ink);opacity:.75}
-.demo .more{font-size:15px}.demo .more:hover{color:var(--accent)}
+.demo .more{font-size:15px}.demo .links{display:flex;flex-wrap:wrap;gap:6px 22px}.demo.still .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:none}.demo.still .thumb::after{display:none}.demo .more:hover{color:var(--accent)}
 @media(max-width:820px){.grid.wide{grid-template-columns:1fr}}
 .grid.tall{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
 .social .thumb{aspect-ratio:9/16;background:#000}
@@ -382,7 +382,10 @@ const C = [
      post:'https://www.linkedin.com/feed/update/urn:li:activity:7448418926914375680/'},
     {demo:true, t:'Kitty Agents', v:'demos/kitty.mp4', poster:'demos/kitty.jpg', sub:'macOS · open source',
      d:'A tiny AI cat that lives in your macOS dock, modeled on my cat Aíko. It builds on the open-source lil agents project by @ryanstephen and wraps the AI coding assistant of your choice (Claude Code, Codex, Gemini, OpenClaw and more), so you can build a site or an app without opening the terminal. I added a choice of cat colors (blue, black, calico, white and more) and an easier way to install your preferred AI provider. It is free on GitHub.',
-     post:'https://www.linkedin.com/feed/update/urn:li:activity:7452747992174006272/'},
+     post:'https://www.linkedin.com/feed/update/urn:li:activity:7452747992174006272/', links:[['Code on GitHub ↗','https://github.com/laboyangelik/kitty-agents']]},
+    {demo:true, t:'SeatSteal', img:'demos/seatsteal.jpg', sub:'Python · Flask · Google Flights data',
+     d:'Cheap flights don’t find themselves. Tell SeatSteal where you are flying from and it searches real Google Flights fares, including a calendar of the cheapest dates, then hands you the deal as a boarding pass with a direct link to book. Works in English and Spanish, powered by a small Python API I wrote and deployed on Vercel.',
+     post:'https://getaseatsteal.vercel.app/', postLabel:'Try it ↗', links:[['Code on GitHub ↗','https://github.com/laboyangelik/flight-api']]},
     {demo:true, t:'Digital Garden', v:'demos/garden.mp4', poster:'demos/garden.jpg', sub:'TouchDesigner · hand tracking', fit:'contain',
      d:'A garden you grow with your hands. I built this hand-tracking piece in TouchDesigner during a New York snowstorm, when I needed a little warmth and spring on my screen.',
      post:'https://www.youtube.com/shorts/uTN0L0qo4xA', postLabel:'Watch on YouTube ↗'}]}]}
@@ -494,7 +497,7 @@ const inArtifact = !/^https?:$/.test(location.protocol) || /claude|anthropic|use
 const short = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
 const card = (it, g) => {
   if (it.social) return `<div class="card social" role="button" tabindex="0" aria-label="Play ${esc(it.t)}" data-href="${it.post}" data-watch data-src="${it.v}.mp4"><div class="thumb"><video muted loop playsinline preload="metadata" poster="${it.v}.jpg" src="${it.v}.mp4"${it.fit ? ` style="object-fit:${it.fit}"` : ''}></video><span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="views">${[[it.views, it.yt ? 'YouTube' : 'LinkedIn'], [it.tiktok, 'TikTok']].filter(([n]) => n).map(([n, w]) => `<span><b>${short(n)}</b> ${w}</span>`).join('')}</p></div>`;
-  if (it.demo) return `<article class="card demo"><div class="thumb"><video muted loop playsinline preload="metadata" poster="${it.poster}" src="${it.v}"${it.fit ? ` style="object-fit:${it.fit};background:#000"` : ''}></video><span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><a class="more" href="${it.post}" target="_blank" rel="noopener">${it.postLabel || 'Read the post ↗'}</a></article>`;
+  if (it.demo) return `<article class="card demo${it.img ? ' still' : ''}"><div class="thumb">${it.img ? `<img src="${it.img}" alt="${esc(it.t)} screenshot" loading="lazy">` : `<video muted loop playsinline preload="metadata" poster="${it.poster}" src="${it.v}"${it.fit ? ` style="object-fit:${it.fit};background:#000"` : ''}></video>`}<span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><span class="links">${[[it.postLabel || 'Read the post ↗', it.post], ...(it.links || [])].map(([l, u]) => `<a class="more" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</span></article>`;
   if (it.event) return `<div class="card event"><div class="thumb${it.photo ? '' : ' mark'}">${it.photo ? `<img src="${it.photo}" alt="Angelik at ${esc(it.ev)}" loading="lazy">` : it.logo ? `<img class="logo" src="${it.logo}" alt="${esc(it.ev)} logo" loading="lazy">` : `<b>${esc(it.ev)}</b>`}<span>${it.photo ? esc(it.ev) : 'At the event'}</span></div><h4>${esc(it.t || it.ev)}</h4><p>${esc(it.t ? it.ev + ' · ' + it.when : it.when)}</p></div>`;
   if (it.ghost) return `<div class="card ghost"><div class="thumb">To be added</div><h4>${esc(it.t)}</h4></div>`;
   const url = it.id ? yt(it.id) : it.url;
@@ -554,6 +557,7 @@ const shown = el => !!el.getClientRects().length && !el.closest('.slide:not(.on)
 const hover = matchMedia('(hover: hover)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.card.demo,.card.social').forEach(c => {
   const v = c.querySelector('video');
+  if (!v) return;
   const on = () => { v.play().catch(() => {}); c.classList.add('playing'); }, off = () => { v.pause(); c.classList.remove('playing'); };
   if (hover) { c.addEventListener('mouseenter', on); c.addEventListener('mouseleave', off); }
   else if (!calm) new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), {threshold: .6}).observe(c);
