@@ -101,6 +101,23 @@ header a:hover,header button:hover{opacity:.6}
 .event .thumb.mark span{color:#8a8a8a;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .card.event:hover .thumb img{filter:none}
 .event .thumb img.logo{inset:22% 22% 26%;width:56%;height:52%;object-fit:contain;filter:none}
+.kit .thumb{background:#111;align-items:flex-end}
+.kit .thumb::after{display:none}
+.kit .thumb > span{font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a}
+.kit .art{position:absolute;inset:18px 18px 40px;display:grid;align-content:center;font:400 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;color:#e8e8e8}
+.kit .art ul,.kit .art ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.kit .acts li{font-size:clamp(15px,1.5vw,20px);letter-spacing:.08em;text-transform:uppercase}
+.kit .acts li:nth-child(2){padding-left:12%}.kit .acts li:nth-child(3){padding-left:24%}
+.kit .shots,.kit .chips{display:flex;flex-wrap:wrap;gap:8px}
+.kit .shots b{flex:1;aspect-ratio:16/10;border:1px solid #555;display:grid;place-items:end start;padding:6px;font-weight:400;font-size:11px}
+.kit .chips b{font-weight:400;border:1px solid #555;padding:8px 12px;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+.kit .chapters b{font-weight:400;color:var(--accent);filter:brightness(1.6);margin-right:10px}
+.kit .bars li{display:grid;grid-template-columns:11.5em 1fr;white-space:nowrap;align-items:center;gap:10px;font-size:11px;color:#bbb}
+.kit .bars i{height:6px;background:#e8e8e8}.kit .bars li:first-child i{background:var(--accent);filter:brightness(1.6)}
+.kit .rows{border-collapse:collapse;font-size:12px}.kit .rows th,.kit .rows td{border:1px solid #444;padding:6px 10px;text-align:left;font-weight:400}.kit .rows th{color:#8a8a8a}
+.kit .desc{margin:8px 0 10px;max-width:60ch;color:var(--ink);opacity:.75}
+.kit .io{display:flex;flex-wrap:wrap;gap:6px 10px;font:400 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.03em;color:var(--soft);margin:0}
+.kit .io i{font-style:normal;color:var(--accent)}
 .ghost .thumb{background:none;border:1px dashed var(--soft);color:var(--soft)}
 .ghost .thumb::after{display:none}
 .next{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding:40px 0 var(--pad);font-size:clamp(40px,7vw,110px);letter-spacing:-.05em;line-height:1;font-weight:400}
@@ -357,6 +374,22 @@ const talkGroups = [
 
 const ghost = n => Array.from({length:n}, (_, i) => ({ghost:true, t:'Item ' + (i + 1)}));
 
+/* toolkit: the studio pipeline, in the order a video moves through it */
+const kitItems = [
+  {kit:'Agent', t:'Community Signal Radar', d:'Scans forum and Slack questions every week and ranks the most-asked topics into video ideas.', io:['Forum + Slack questions', 'Ranked video ideas'],
+   art:`<ol class="bars">${[['Most-asked topic', 92], ['Second topic', 71], ['Third topic', 54], ['Fourth topic', 38]].map(([l, w]) => `<li><span>${l}</span><i style="width:${w}%"></i></li>`).join('')}</ol>`},
+  {kit:'Agent', t:'Script Doctor', d:'Turns a product spec into a 3-act tutorial script with a hook, learning objectives and B-roll notes.', io:['Product spec', '3-act tutorial script'],
+   art:`<ul class="acts"><li>Act I · Hook</li><li>Act II · Build</li><li>Act III · Ship</li></ul>`},
+  {kit:'Tool', t:'B-roll Shotlist Generator', d:'Reads a script and outputs a shot-by-shot list of screen captures to record.', io:['Script', 'Shot-by-shot capture list'],
+   art:`<div class="shots">${['01', '02', '03', '04'].map(n => `<b>${n}</b>`).join('')}</div>`},
+  {kit:'Tool', t:'Demo Data Seeder', d:'Spins up realistic fake datasets in Retool Database, so every demo is recorded on believable data.', io:['Demo idea', 'Seeded Retool Database'],
+   art:`<table class="rows"><tr><th>id</th><th>name</th><th>plan</th></tr>${[['001', 'Maya R.', 'Team'], ['002', 'Leo K.', 'Business'], ['003', 'Ana P.', 'Free']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`},
+  {kit:'Skill', t:'Caption & Chapter Writer', d:'Generates YouTube chapters, the description and captions from a transcript.', io:['Transcript', 'Chapters, description, captions'],
+   art:`<ul class="chapters"><li><b>00:00</b> Intro</li><li><b>02:14</b> Setup</li><li><b>06:40</b> Build</li></ul>`},
+  {kit:'Tool', t:'Launch Kit Packager', d:'Bundles a video, blog snippet, social copy and an enablement one-pager for every launch.', io:['Finished video', 'Launch kit'],
+   art:`<div class="chips">${['Video', 'Blog', 'Social', '1-pager'].map(n => `<b>${n}</b>`).join('')}</div>`}
+];
+
 const C = [
   {key:'curriculum', name:'Curriculum', years:'Ongoing', kind:'Education',
    lede:nVideos + ' lessons teaching builders how to ship with Retool, AI agents, vibe coding, real-time streaming and virtual worlds.',
@@ -366,8 +399,8 @@ const C = [
    pointer:true,
    groups:[{name:'YouTube Shorts', note:'@angeliklaboy', href:'https://www.youtube.com/@angeliklaboy/shorts', social:true, items:shortVideos},{name:'LinkedIn', note:'Posts', href:'https://www.linkedin.com/in/angelik-laboy/recent-activity/all/', social:true, items:socialVideos}]},
   {key:'toolkit', name:'Toolkit', years:'Ongoing', kind:'Resources',
-   lede:'The templates, starters and tools I reach for when building and teaching. Being assembled.',
-   groups:[{name:'Coming soon', note:'To be defined together', items:ghost(3)}]},
+   lede:'The studio behind the videos: the agents, tools and skills I built to take an idea from a community question to a published video.',
+   groups:[{name:'From signal to ship', note:'Agents, tools & skills', items:kitItems}]},
   {key:'talks', name:'Talks', years:'2017 — 2025', kind:'Speaking',
    lede:'On stage at PyCon, Ai4, AWS re:Invent, GDC, AWE USA and Asia, Nordic Game, {API:World} and WITS, at hackathons like MIT Reality Hack and Stanford TreeHacks, plus community meetups and interviews.',
    groups:talkGroups},
@@ -499,6 +532,7 @@ const card = (it, g) => {
   if (it.social) return `<div class="card social" role="button" tabindex="0" aria-label="Play ${esc(it.t)}" data-href="${it.post}" data-watch data-src="${it.v}.mp4"><div class="thumb"><video muted loop playsinline preload="metadata" poster="${it.v}.jpg" src="${it.v}.mp4"${it.fit ? ` style="object-fit:${it.fit}"` : ''}></video><span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="views">${[[it.views, it.yt ? 'YouTube' : 'LinkedIn'], [it.tiktok, 'TikTok']].filter(([n]) => n).map(([n, w]) => `<span><b>${short(n)}</b> ${w}</span>`).join('')}</p></div>`;
   if (it.demo) return `<article class="card demo${it.img ? ' still' : ''}"><div class="thumb">${it.img ? `<img src="${it.img}" alt="${esc(it.t)} screenshot" loading="lazy">` : `<video muted loop playsinline preload="metadata" poster="${it.poster}" src="${it.v}"${it.fit ? ` style="object-fit:${it.fit};background:#000"` : ''}></video>`}<span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><span class="links">${[[it.postLabel || 'Read the post ↗', it.post], ...(it.links || [])].map(([l, u]) => `<a class="more" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</span></article>`;
   if (it.event) return `<div class="card event"><div class="thumb${it.photo ? '' : ' mark'}">${it.photo ? `<img src="${it.photo}" alt="Angelik at ${esc(it.ev)}" loading="lazy">` : it.logo ? `<img class="logo" src="${it.logo}" alt="${esc(it.ev)} logo" loading="lazy">` : `<b>${esc(it.ev)}</b>`}<span>${it.photo ? esc(it.ev) : 'At the event'}</span></div><h4>${esc(it.t || it.ev)}</h4><p>${esc(it.t ? it.ev + ' · ' + it.when : it.when)}</p></div>`;
+  if (it.kit) return `<article class="card kit"><div class="thumb"><div class="art">${it.art}</div><span>${esc(it.kit)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><p class="io"><span>${esc(it.io[0])}</span><i>→</i><span>${esc(it.io[1])}</span></p></article>`;
   if (it.ghost) return `<div class="card ghost"><div class="thumb">To be added</div><h4>${esc(it.t)}</h4></div>`;
   const url = it.id ? yt(it.id) : it.url;
   const sub = it.sub || (it.url ? 'Google Drive' : 'YouTube');
