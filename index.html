@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angelik Laboy Torres — Collection</title>
+<meta name="claude:search" content="A personal developer-advocate portfolio in five sections: videos, toolkit, talks, curriculum and demos. Each part is a full-screen slide with an oversized name and a large counter; visitors scroll through them, open an index, and open a section to browse its tutorials or talks. Minimal black-on-white editorial style, like a gallery or studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0a0a0a,#f4f4f4);--mute:light-dark(#d4d4d4,#3a3a3a);--soft:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#e8e8e8,#222);--rule:light-dark(#b8b8b8,#444);--tile:light-dark(#111,#1a1a1a);--accent:#1068a8;--pad:clamp(16px,2.7vw,40px)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.5 "Inter Tight",system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+
+/* header */
+header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--pad) - 6px) var(--pad);font-size:17px;mix-blend-mode:difference;color:#fff}
+header nav{display:flex;gap:24px;font-weight:400;font-size:15px}
+header a,header button{min-height:44px;display:inline-flex;align-items:center}
+header a:hover,header button:hover{opacity:.6}
+
+/* home slides */
+#home{position:relative;height:100svh;overflow:hidden;overscroll-behavior:none;touch-action:none}
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.on{visibility:visible}
+.slide h2,.count .n{overflow:hidden}
+.slide h2 span,.count .n span{display:block}
+.dots{position:absolute;right:calc(var(--pad) - 12px);top:66%;display:flex;flex-direction:column;gap:6px;z-index:2}
+.dots button{width:44px;height:22px;display:flex;align-items:center;justify-content:flex-end}
+.dots button::after{content:"";width:14px;height:1px;background:var(--mute);transition:width .3s,background .3s}
+.dots button[aria-current=true]::after{width:28px;background:var(--ink)}
+.slide{height:100svh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding:calc(var(--pad) + 72px) var(--pad) var(--pad);gap:0 var(--pad)}
+.slide h2{grid-column:1;align-self:center;font-size:clamp(52px,8.6vw,160px);line-height:.92;letter-spacing:-.055em;font-weight:400}
+.meta{grid-column:2;align-self:center;display:grid;grid-template-columns:1fr;gap:16px;font-size:15px;font-weight:400;margin-top:-12vh}
+.meta .go{display:inline-block;justify-self:start}
+.meta .go:hover{color:var(--accent)}
+.pic{aspect-ratio:16/10;background:var(--tile);overflow:hidden;position:relative;color:#fff}
+.count{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:end;color:var(--mute);font-size:clamp(64px,10.5vw,170px);line-height:.8;letter-spacing:-.06em}
+.count span:last-child{display:flex;justify-content:space-between}
+.count a{transition:color .2s}.count a:hover{color:var(--accent)}
+@media(max-width:820px){
+ .slide{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-content:start}
+ .slide h2{align-self:end;padding-bottom:20px}
+ .meta{grid-column:1;margin:0;grid-template-columns:1fr;align-self:start;gap:12px}
+ .meta .pic{grid-column:1/-1;max-height:34svh;aspect-ratio:auto;height:34svh}
+ .count{grid-template-columns:auto 1fr;gap:14px}
+}
+
+/* pictures: thumbnail mosaic with typographic fallback */
+.mosaic{display:grid;grid-template-columns:1fr 1fr;height:100%;gap:2px;background:var(--tile)}
+.mosaic div{position:relative;background:#161616;overflow:hidden;padding:12px;font-size:12px;line-height:1.25;color:#bbb;display:flex;align-items:flex-end}
+.mosaic div:nth-child(2n){background:#222}
+.mosaic img,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* index overlay */
+#idx{position:fixed;inset:0;z-index:15;background:var(--bg);padding:calc(var(--pad) + 80px) var(--pad) var(--pad);display:none;flex-direction:column;justify-content:space-between}
+#idx.on{display:flex}
+#idx ol{list-style:none;margin:0;padding:0}
+#idx li a{display:grid;grid-template-columns:clamp(70px,16vw,240px) 1fr;font-size:clamp(40px,6vw,92px);line-height:1.06;letter-spacing:-.05em;font-weight:400}
+#idx li a b{font-weight:300;color:var(--mute)}
+#idx li a:hover span{color:var(--accent)}
+#idx footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft)}
+
+/* collection + about pages */
+.page{display:none;padding:0 var(--pad)}
+.page.on{display:block}
+.top{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding-top:96px;align-items:center}
+.top h1{font-size:clamp(64px,11.5vw,190px);line-height:.92;letter-spacing:-.055em;font-weight:400}
+.top .pic{aspect-ratio:4/5;align-self:start}
+.lede{font-size:clamp(32px,5.4vw,84px);line-height:1.04;letter-spacing:-.045em;font-weight:400;max-width:22ch;padding:18vh 0}
+.lede span{color:var(--mute);transition:color .35s}
+.lede span.lit{color:var(--ink)}
+.group,.cols{position:relative}
+.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--pad);padding:40px 0 80px}
+.group::before,.cols::before{content:"";position:absolute;top:0;left:0;right:0;height:22px;pointer-events:none;
+ background:linear-gradient(var(--rule),var(--rule)) 0 0/calc(25% - 30px) 1px no-repeat,linear-gradient(var(--rule),var(--rule)) right 0 bottom 0/calc(75% - 2px) 1px no-repeat;
+ -webkit-mask:none}
+.group::after,.cols::after{content:"";position:absolute;top:0;left:calc(25% - 31px);width:30px;height:22px;border:solid var(--rule);border-width:1px 1px 0 0;border-top-right-radius:14px;pointer-events:none}
+.group > :last-child::before,.cols > :last-child::before{content:"";position:absolute;top:15px;right:14%;width:46px;height:7px;border:1px solid var(--rule);border-bottom:0;border-radius:7px 7px 0 0;background:var(--bg)}
+.group h3{font-size:22px;font-weight:400;letter-spacing:-.03em}
+.group h3 small{display:block;font-size:15px;color:var(--soft);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px var(--pad)}
+.card{display:block}.card.social{cursor:pointer}
+.thumb{aspect-ratio:16/9;background:var(--tile);position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:14px;font-size:13px;font-weight:400}
+.thumb::after{content:"";position:absolute;right:14px;top:14px;border:7px solid transparent;border-left:11px solid #fff;border-right:0;opacity:.9}
+.card:hover .thumb img{filter:none}
+.card h4{margin:12px 0 0;font-size:17px;font-weight:400;line-height:1.3;letter-spacing:-.02em}
+.card p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.card:hover h4{color:var(--accent)}
+.event .thumb::after{display:none}
+.event .thumb::before{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.5));z-index:1;pointer-events:none}
+.event .thumb.mark::before{display:none}
+.event .thumb.mark b{position:absolute;inset:0;display:grid;place-items:center;padding:0 8%;text-align:center;font-weight:500;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.event .thumb.mark span{color:#8a8a8a;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.card.event:hover .thumb img{filter:none}
+.event .thumb img.logo{inset:22% 22% 26%;width:56%;height:52%;object-fit:contain;filter:none}
+.ghost .thumb{background:none;border:1px dashed var(--soft);color:var(--soft)}
+.ghost .thumb::after{display:none}
+.next{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding:40px 0 var(--pad);font-size:clamp(40px,7vw,110px);letter-spacing:-.05em;line-height:1;font-weight:400}
+.next small{font-size:15px;color:var(--soft);letter-spacing:-.02em;display:block;margin-bottom:10px;font-weight:300}
+.next a:hover{color:var(--accent)}
+@media(max-width:820px){.top{grid-template-columns:1fr;padding-top:110px;align-items:start}.top .pic{aspect-ratio:16/10}.group{grid-template-columns:1fr}.lede{padding:10vh 0}}
+
+/* cursor, after the Retool portfolio: a dot that tracks the pointer and a ring that trails it */
+@media(pointer:fine){
+ html.cur,html.cur *{cursor:none!important}
+ #cur,#dot{position:fixed;left:0;top:0;z-index:99;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1);will-change:transform}
+ #cur{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid #fff;mix-blend-mode:difference;display:grid;place-items:center;transition:opacity .3s cubic-bezier(.4,0,.2,1),width .3s,height .3s,margin .3s,background-color .3s,border-color .3s}
+ #dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;mix-blend-mode:difference}
+ #cur.on,#dot.on{opacity:1}
+ #cur.watch{width:86px;height:86px;margin:-43px 0 0 -43px;mix-blend-mode:normal;background:var(--accent);border-color:var(--accent)}
+ #cur.watch~#dot{opacity:0}
+ #cur span{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:0}
+ #cur.watch span{opacity:1}
+}
+#cur,#dot{display:none}
+@media(pointer:fine){#cur{display:grid}#dot{display:block}}
+
+/* about */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--pad);padding:40px 0 72px}
+.cols > h3{font-size:22px;font-weight:400}
+.body p{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:46ch;margin-bottom:1em}
+.rows > div{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,2fr);gap:var(--pad);padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rows b{font-weight:400}
+.rows span{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.04em;font-weight:400}
+.links a:hover{color:var(--accent)}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.rows > div{grid-template-columns:90px 1fr}.rows span{grid-column:2}}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.pic canvas:active{cursor:grabbing}
+.pic .hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:#999;pointer-events:none}
+.rows ul{margin:8px 0 0;padding-left:1.1em;color:var(--soft)}
+.rows li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:400;font-size:16px}
+.btn:hover{background:var(--accent);color:#fff}
+.awards > div{grid-template-columns:120px minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#player{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(255,255,255,.94);padding:var(--pad);backdrop-filter:blur(6px)}
+#player.on{display:grid;animation:pin .35s ease}
+@keyframes pin{from{opacity:0}}
+#player .box{width:min(1200px,100%);display:grid;gap:14px}
+#player .bar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:17px}
+#player .bar b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#player .bar span{display:flex;gap:24px;flex:none}
+#player .bar a:hover,#player .bar button:hover{color:var(--accent)}
+#player button{all:unset;cursor:pointer}
+.glink:hover{color:var(--accent)}
+.card .views{display:flex;flex-wrap:wrap;gap:4px 14px}.card .views b{font-weight:500;color:var(--ink)}
+#player .frame{aspect-ratio:16/9;background:#000}
+#player iframe{width:100%;height:100%;border:0;display:block}
+body:has(#idx.on) header{position:fixed}
+/* silent reel of clips from the videos */
+.reel{position:absolute;inset:0;background:#000}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.reel video.on{opacity:1}
+.grid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.thumb video,.pic > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb span{position:relative;z-index:1}
+.demo .thumb::after{z-index:1;transition:opacity .3s}.demo:hover .thumb::after,.demo.playing .thumb::after{opacity:0}
+.demo .thumb::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:1;pointer-events:none}
+.demo .desc{margin:10px 0 12px;max-width:60ch;color:var(--ink);opacity:.75}
+.demo .more{font-size:15px}.demo .more:hover{color:var(--accent)}
+@media(max-width:820px){.grid.wide{grid-template-columns:1fr}}
+.grid.tall{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.social .thumb{aspect-ratio:9/16;background:#000}
+.social .thumb::before{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:1;pointer-events:none}
+.social .thumb::after{z-index:1;transition:opacity .3s}.social:hover .thumb::after,.social.playing .thumb::after{opacity:0}
+.trio{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000}
+.trio video{width:100%;height:100%;object-fit:cover;display:block}
+#player.own .frame{aspect-ratio:auto;background:none;display:grid;place-items:center}
+#player.own video{max-width:100%;max-height:80svh;background:#000;display:block}
+.pointer{font-size:clamp(18px,1.6vw,24px);margin:-6vh 0 10vh;max-width:40ch}.pointer a{border-bottom:1px solid currentColor}.pointer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" id="brand">Angelik Laboy Torres</a>
+  <nav><a href="#about">/ About</a><button id="idxBtn" aria-expanded="false">/ Index</button></nav>
+</header>
+
+<div id="player" role="dialog" aria-modal="true" aria-label="Video player"><div class="box"><div class="bar"><b id="plT"></b><span><button id="plX">Close ✕</button></span></div><div class="frame" id="plF"></div></div></div>
+<div id="cur" aria-hidden="true"><span>Watch</span></div><div id="dot" aria-hidden="true"></div>
+<main id="home" aria-label="Sections"></main>
+
+<div id="idx" role="dialog" aria-label="Index of sections">
+  <ol id="idxList"></ol>
+  <footer><span>Developer Advocate · Technical content</span><span id="idxSocial"></span></footer>
+</div>
+
+<div id="pages"></div>
+
+<section class="page" id="p-about" aria-label="About">
+  <div class="top">
+    <h1>About<br>Angelik</h1>
+    <div class="pic" id="aboutPic"><img src="me.jpg" alt="Angelik Laboy Torres" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+  </div>
+  <p class="lede" data-lede>Developer advocate helping to expand what it means to be a builder in today's era of AI.</p>
+  <div class="cols">
+    <h3>Biography</h3>
+    <div class="body">
+      <p>Angelik Laboy Torres has been programming since she had knowledge of what it was. Whether it was creating wearable technologies to detect stress levels or a non-invasive method to detect types of diabetes, Laboy found intrigue in discovering how to think outside the box. For these, she has been recognized with many accolades such as Intel Excellence in Computer Science, National Award Winner with NCWIT Aspirations in Computing, Yale Science &amp; Engineering Association, Air Force, and the Organization of American States.</p>
+      <p>As time went on, she discovered the power of storytelling through directing VR experiences and as an engineer, has worked for The Walt Disney Studios, HBO Max, Dolby, Inworld AI, and most recently, Retool. Angelik works as a developer advocate helping to expand what it means to be a builder in today's era of AI.</p>
+      <p style="margin-top:28px"><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF) →</a></p>
+    </div>
+  </div>
+  <div class="cols">
+    <h3>Experience</h3>
+    <div class="rows" id="exp"></div>
+  </div>
+  <div class="cols">
+    <h3>Education</h3>
+    <div class="rows"><div><span>2017 — 21</span><b>Georgia Institute of Technology</b><span>B.S. Computer Science, minor in Film Studies &amp; Media · Atlanta, Georgia</span></div></div>
+  </div>
+  <div class="cols">
+    <h3>Research</h3>
+    <div class="rows"><div><span>2021 — 23</span><b>Ireti: Reimagining Virtual Reality</b><span>Creator, director and writer. A virtual reality short film, made with Georgia Tech’s Digital Integrative Liberal Arts Center, exploring volumetric, animated and live-action filmmaking. Georgia Tech’s first VR film and its introduction to virtual production.</span></div></div>
+  </div>
+  <div class="cols">
+    <h3>Skills</h3>
+    <div class="rows" id="skills"></div>
+  </div>
+  <div class="cols">
+    <h3>Fellowships, Honors &amp; Awards</h3>
+    <div class="rows awards" id="awards"></div>
+  </div>
+  <div class="cols">
+    <h3>Press</h3>
+    <div class="rows" id="press"></div>
+  </div>
+  <div class="cols">
+    <h3>Contact</h3>
+    <div>
+      <div class="links" id="social"></div>
+      <p style="margin-top:24px;color:var(--soft)">laboyangelik@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const yt = id => 'https://www.youtube.com/watch?v=' + id;
+const img = id => `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" onerror="this.remove()">`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const V = (id, t) => ({id, t});
+const videoGroups = [
+  {name:'Retool tutorials', note:'2025 — present', items:[
+    V('oPEy6FGZDa0','Getting Started with RetoolOS'),
+    V('WlmxcqDwJmY','Retool vs Lovable (Honest Comparison 2026)'),
+    V('Lsen7CYMb2o','Retool RBAC Tutorial: Groups, Apps, and Environment Access'),
+    V('CnNrWGFbyrc','How to test and roll back Retool apps safely'),
+    V('9GxEqUOEkyU','10 New Things You Can Do in Retool'),
+    V('c1XClkTQi2k','Getting Started with Retool | Full Platform Walkthrough (2026)'),
+    V('p0J4Mq9pROo','What are resources in Retool?'),
+    V('XSPymcfWFAw','Deploy Your Vibe Coded App to Production with Retool CLI & Claude'),
+    V('XgWEjGyUDiU','How to Set Up the Retool MCP Server in Cursor & Claude Code'),
+    V('rYrZKQpTQ8k','How to Detect Financial Anomalies Using Databricks, Retool & AI'),
+    V('dh8-4GAbP5Y','How to Connect Salesforce to Retool and Build Lead Triage Workflows'),
+    V('uWoxpyL0vXo','Retool Forms Step-by-Step: Inputs, Validation, and Event Handlers'),
+    V('KWDcB246lZQ','How to Build Automations with Retool Workflows'),
+    V('_-zP-SIO6cc','Organizing, Creating, and Connecting Queries in Retool'),
+    V('6ogZTOH4GJg','How to Prompt an App in Retool'),
+    V('KgiHs8gWWBI','How to call Resources while prompting in Retool'),
+    V('xYgSfd6tPpA','AI Chat That Works in 30s | Retool LLM Chat Tutorial'),
+    V('HhyWAEydfP8','Build UIs 10x Faster in Retool | Drag-and-Drop Components'),
+    V('-6lBpWg8BrQ','How to Build a Table with Retool Database (No More Google Sheets!)'),
+    V('0a-KWd66eNU','Getting Started with Retool | Full Platform Walkthrough (2025)')]},
+  {name:'AI & vibe coding', note:'Explainers & AI fundamentals', items:[
+    V('RMTc22YgZ0E','I Built an App Using Only My Voice (Claude Code + MCP)'),
+    V('NfxLWkYDX_s','Vibe Coding at Enterprise Scale: Superpower or Security Nightmare?'),
+    V('X2cWchOGa5E','7 SaaS Tools Teams Are Replacing with Custom Apps'),
+    V('_7-xBwEP8Sw','How to Vibe Code Securely: Building AI Apps Without Security Risks'),
+    V('PfOlm7YuL0E','Best Way to Build AI Agents'),
+    V('2ky9h85u8yQ','The Perfect ChatGPT Prompt Formula'),
+    V('p_E607eIDpk','Why do AI agents feel so familiar?'),
+    V('WRfaL1Xj0ks','Inside the mind of a large language model // AI Fundamentals'),
+    V('Y0cK2kStlKo','This is NOT just ANOTHER tech stack // AI Fundamentals'),
+    V('McAlJ7AAlOQ','AI Workflows are getting WeiRD (and SMaRTeR) // AI Fundamentals')]},
+  {name:'Webinars & livestreams', note:'Retool · long-form builds', items:[
+    V('OGGoWYjxIGE','Governed SaaS Replacement: A Leader’s Guide'),
+    V('cFrcC0wy6Ao','How to Get the Most Out of Retool Custom Components'),
+    V('1522EkvnfcU','From payments to predictions: Tracking churn risk with Stripe in Retool'),
+    V('gtD6eongVdY','AI Build Week – Day 1: Prompt Arena Showdown'),
+    V('oha0-pql_3c','AI Build Week – Day 2: Build a Vector-Powered AI Search App')]},
+  {name:'Inworld AI', note:'Dec 2023 — Jan 2025 · Unity & Unreal series', items:[
+    V('5lAtRyTrkVU','Introduction to Virtual Worlds: How to Get Started with Unity'),
+    V('HRmTQF0CW7Q','Getting Started with Inworld AI Installation & Credentials: Unity - Episode 1'),
+    V('cqyd64zamGc','Getting Started with Ready Player Me & Inworld SDK: Unity - Episode 2'),
+    V('nMuTUTUZ-Z4','Getting Started with Inworld AI Animations: Unity - Episode 3'),
+    V('AoYVcFn9eTg','Getting Started with Inworld AI Text Control: Unity - Episode 4'),
+    V('hDphEdFCQiE','Getting Started with Inworld AI Multiple Characters - Episode 5'),
+    V('H_RA8SI69Ro','Creating AI NPCs with Event Triggers - Getting Started (Episode 6)'),
+    V('axIPiWKj2ro','Getting Started with Inworld AI Installation: Unreal - Episode 1'),
+    V('xgLAJ5UAMyQ','Getting Started with Inworld AI Credentials: Unreal - Episode 2'),
+    V('O-YKf70hzUs','Getting Started with Inworld AI Player & Scene: Unreal - Episode 3'),
+    V('3ncLMxMc9tg','Getting Started with Inworld AI Character Import: Unreal - Episode 4')]},
+  {name:'Dolby.io', note:'Aug 2022 — Dec 2023 · Real-time streaming', items:[
+    {...V('5A-nTUDF1bY','Bringing Social Gaming to Every Device with Unity and Dolby.io'), sub:'Webinar'},
+    V('DVk-tNZnsRo','Create A Stream In OBS With SRT Delivery | Dolby.io'),
+    V('Tj4miDHMwSI','Building a Low Latency Livestream with WebRTC | Dolby.io'),
+    V('n4iXAJuw-aM','What is GeoBlocking and How To Build It | Dolby.io'),
+    V('I6tasX-C2_w','How to Navigate the Streaming Dashboard | Dolby.io'),
+    V('jUP4vyzbu5Y','Create a WebRTC Stream inside OBS | Dolby.io'),
+    V('YNpmS_zE1_M','Stream The World with NO CODE: Real-Time Streaming Plugin in Unity')]}
+];
+const shortVideos = [
+  {social:true, yt:true, t:'Claude made me a whole presentation in 2 minutes', v:'social/qkkQ6JJ3iOY', views:101, tiktok:1020, sub:'Claude Connectors · Mar 2026', post:'https://www.youtube.com/shorts/qkkQ6JJ3iOY'},
+  {social:true, yt:true, t:'What is an AI model? Explained for beginners', v:'social/NxvWR6w0Vso', views:279, tiktok:457, sub:'AI explained, ep. 01 · Mar 2026', post:'https://www.youtube.com/shorts/NxvWR6w0Vso'},
+  {social:true, yt:true, t:'AI in warfare', v:'social/TwSL0yFJxVs', views:523, tiktok:435, sub:'AI news · Mar 2026', post:'https://www.youtube.com/shorts/TwSL0yFJxVs'},
+  {social:true, yt:true, t:'AI for filmmakers', v:'social/DLwMdfZjoNU', views:395, tiktok:10100, sub:'AI for creators · Feb 2026', post:'https://www.youtube.com/shorts/DLwMdfZjoNU'},
+  {social:true, yt:true, t:'An AI guide for beginners', v:'social/Jei1ti3AVZI', views:433, tiktok:20100, sub:'Learn AI · Feb 2026', post:'https://www.youtube.com/shorts/Jei1ti3AVZI'},
+  {social:true, yt:true, t:'The ultimate AI tool guide', v:'social/3osFw9uukrM', views:1482, tiktok:317, sub:'AI tools · Feb 2026', post:'https://www.youtube.com/shorts/3osFw9uukrM'},
+  {social:true, yt:true, t:'Why are AI companies destroying books?', v:'social/lp3K1CFGaFQ', views:149, tiktok:4696, sub:'AI news · Feb 2026', post:'https://www.youtube.com/shorts/lp3K1CFGaFQ'},
+  {social:true, yt:true, t:'I built this website in 30 minutes', v:'social/OEyZmlRkiUQ', views:1146, tiktok:494, sub:'Claude Code · Jan 2026', post:'https://www.youtube.com/shorts/OEyZmlRkiUQ'}
+];
+const socialVideos = [
+  {social:true, t:'I built an AI assistant so I never schedule another meeting', v:'social/meetings', views:477, tiktok:60800, sub:'Retool Agents · Feb 2026', post:'https://www.linkedin.com/feed/update/urn:li:activity:7426991059697860608/'},
+  {social:true, t:'The best Claude Code hack: parallel tabs and a ping when it needs you', v:'social/claude-tabs', views:507, tiktok:356, sub:'Claude Code · Feb 2026', fit:'contain', post:'https://www.linkedin.com/feed/update/urn:li:activity:7430667616597204993/'},
+  {social:true, t:'A mini film: building an agent that found me a $500 flight to Japan', v:'social/japan', views:946, tiktok:854, sub:'Retool Agents · Mar 2026', post:'https://www.linkedin.com/feed/update/urn:li:activity:7436832446278647809/'},
+  {social:true, t:'How to install kitty agents on your desktop', v:'social/kitty-install', views:77, tiktok:443, sub:'Kitty agents · Apr 2026', post:'https://www.linkedin.com/feed/update/urn:li:activity:7455292516096102402/'}
+];
+const nVideos = videoGroups.reduce((n, g) => n + g.items.length, 0);
+
+const E = (ev, when, t, photo, logo) => ({event:true, ev, when, t, photo, logo});
+const talkGroups = [
+  {name:'Conference talks', note:'Recorded', items:[
+    {...V('WQJ2d5KXpGM','El Agent que Convirtió el Caos de On-Call en un Solo Slack Thread'), sub:'PyCon US · 2026', parts:2, lite:true},
+    {...V('9CZa_dIA2MY','Beyond Loudness: Spatial Chat and The Future of Virtual World'), parts:4},
+    {...V('UialznHym0U','Beyond Loudness: Spatial Chat and The Future of Gaming Communication'), parts:2}]},
+  {name:'On stage', note:'No recording', items:[
+    E('Ai4', 'Aug 2026', 'Who’s Watching the Agents? A Practical Framework for Multi-Agent Governance', 'talks/ai4.jpg'),
+    E('AWS re:Invent', 'Dec 2025', 'AI-Powered Spend Insights: Build a Finance Investigation App on Databricks with Retool', '', 'logos/reinvent.png'),
+    E('Unity Developer Day', 'Dec 2023', 'UGS Multiplayer + Dolby.io video streaming', '', 'logos/unity.svg'),
+    E('{API:World}', 'Oct 2023', '', '', 'logos/apiworld.png'),
+    E('AWE Asia', 'Aug 2023', 'Speaker Spotlight', 'talks/awe-asia.jpg'),
+    E('AWE USA', 'Jun 2023', 'Beyond Loudness: Spatial Chat and the Future of Virtual Worlds', '', 'logos/awe.svg'),
+    E('Nordic Game', 'May 2023', '', '', 'logos/nordic.png'),
+    E('GDC', 'Mar 2023', 'Beyond Loudness: Spatial Chat and the Future of Gaming Communication', '', 'logos/gdc.png'),
+    E('WITS', 'Mar 2023')]},
+  {name:'Hackathons', note:'With Dolby.io', items:[
+    E('MIT Reality Hack', 'Hackathon', '', '', 'logos/realityhack.png'),
+    E('Stanford TreeHacks', 'Hackathon', '', '', 'logos/treehacks.svg')]},
+  {name:'Community', note:'Meetups, panels & interviews', items:[
+    {...V('J6Ei6HyiksM','GDC 2023 After Party Meetup'), parts:1},
+    {...V('8LjNTrZqjQU','Why I recommend Career Prep (In Spanish)'), parts:1},
+    {...V('hwxl38wK030','Angelik Laboy, Bright Stars 2017'), parts:1}]}
+];
+
+const ghost = n => Array.from({length:n}, (_, i) => ({ghost:true, t:'Item ' + (i + 1)}));
+
+const C = [
+  {key:'curriculum', name:'Curriculum', years:'Ongoing', kind:'Education',
+   lede:nVideos + ' lessons teaching builders how to ship with Retool, AI agents, vibe coding, real-time streaming and virtual worlds.',
+   groups:videoGroups},
+  {key:'videos', name:'Videos', years:'2026', kind:'Social',
+   lede:'Short videos from my feed: AI explained simply, quick builds, hacks and little experiments, made to watch between meetings.',
+   pointer:true,
+   groups:[{name:'YouTube Shorts', note:'@angeliklaboy', href:'https://www.youtube.com/@angeliklaboy/shorts', social:true, items:shortVideos},{name:'LinkedIn', note:'Posts', href:'https://www.linkedin.com/in/angelik-laboy/recent-activity/all/', social:true, items:socialVideos}]},
+  {key:'toolkit', name:'Toolkit', years:'Ongoing', kind:'Resources',
+   lede:'The templates, starters and tools I reach for when building and teaching. Being assembled.',
+   groups:[{name:'Coming soon', note:'To be defined together', items:ghost(3)}]},
+  {key:'talks', name:'Talks', years:'2017 — 2025', kind:'Speaking',
+   lede:'On stage at PyCon, Ai4, AWS re:Invent, GDC, AWE USA and Asia, Nordic Game, {API:World} and WITS, at hackathons like MIT Reality Hack and Stanford TreeHacks, plus community meetups and interviews.',
+   groups:talkGroups},
+  {key:'demos', name:'Demos', years:'Ongoing', kind:'Builds',
+   lede:'Things I build to see what the tools can really do, from a living map of New York to a home for community-made components.',
+   groups:[{name:'Builds', note:'2026', wide:true, items:[
+    {demo:true, t:'Missed Connections NYC', v:'demos/nyc.mp4', poster:'demos/nyc.jpg', sub:'Retool · ElevenLabs',
+     d:'A live, interactive New York built from Craigslist missed connections. Each post appears across the skyline as a small note from someone who noticed someone. The idea came from Colman Domingo saying it was how he met his husband: however fast life moves, someone is still paying attention. I first tried it for Valentine\u2019s Day, but rendering got in the way. This year, with Retool and the ElevenLabs APIs, it finally came to life.',
+     post:'https://www.linkedin.com/posts/angelik-laboy_at-the-beginning-of-this-year-i-had-this-ugcPost-7537199437970821122--Gph/'},
+    {demo:true, t:'Custom Component Gallery', v:'demos/components.mp4', poster:'demos/components.jpg', sub:'Retool community',
+     d:'A home in the Retool community where builders share and discover custom components made for real use cases, ranked by community votes. It launched with the Custom Component Challenge, two weeks of office hours, community showcases and a bingo card with prizes, which I kicked off and hosted.',
+     post:'https://www.linkedin.com/feed/update/urn:li:activity:7448418926914375680/'},
+    {demo:true, t:'Kitty Agents', v:'demos/kitty.mp4', poster:'demos/kitty.jpg', sub:'macOS · open source',
+     d:'A tiny AI cat that lives in your macOS dock, modeled on my cat Aíko. It builds on the open-source lil agents project by @ryanstephen and wraps the AI coding assistant of your choice (Claude Code, Codex, Gemini, OpenClaw and more), so you can build a site or an app without opening the terminal. I added a choice of cat colors (blue, black, calico, white and more) and an easier way to install your preferred AI provider. It is free on GitHub.',
+     post:'https://www.linkedin.com/feed/update/urn:li:activity:7452747992174006272/'},
+    {demo:true, t:'Digital Garden', v:'demos/garden.mp4', poster:'demos/garden.jpg', sub:'TouchDesigner · hand tracking', fit:'contain',
+     d:'A garden you grow with your hands. I built this hand-tracking piece in TouchDesigner during a New York snowstorm, when I needed a little warmth and spring on my screen.',
+     post:'https://www.youtube.com/shorts/uTN0L0qo4xA', postLabel:'Watch on YouTube ↗'}]}]}
+];
+C.forEach(c => c.ids = c.groups.flatMap(g => g.items).filter(i => i.id).map(i => i.id));
+
+const social = [
+  ['LinkedIn','https://www.linkedin.com/in/angelik-laboy/'],
+  ['Instagram','https://www.instagram.com/angeliklaboy/'],
+  ['TikTok','https://www.tiktok.com/@angelik.laboy'],
+  ['X','https://x.com/AngelikLaboy'],
+  ['Bluesky','https://bsky.app/profile/angeliklaboy.bsky.social'],
+  ['Email','mailto:laboyangelik@gmail.com']];
+const ext = (u, label) => `<a href="${u}" target="_blank" rel="noopener">${label}</a>`;
+
+/* monochrome line art for collections without thumbnails */
+const art = {
+  toolkit:`<svg viewBox="0 0 400 250" fill="none" stroke="#fff" stroke-width="1.2"><g opacity=".9">${[0,1,2,3,4].map(r=>[0,1,2,3,4,5,6].map(c=>`<rect x="${42+c*46}" y="${22+r*44}" width="30" height="30" rx="${(r+c)%3?2:15}" ${(r*7+c)%5==0?'fill="#fff"':''}/>`).join('')).join('')}</g><circle cx="${42+3*46+15}" cy="${22+2*44+15}" r="6" fill="#ff2b2b" stroke="none"/></svg>`,
+  curriculum:`<svg viewBox="0 0 400 250" fill="none" stroke="#fff" stroke-width="1.2">${[0,1,2,3,4,5].map(i=>`<rect x="${40+i*54}" y="${200-i*30}" width="54" height="${20+i*30}"/>`).join('')}<path d="M40 190 L94 160 148 130 202 100 256 70 310 40 350 30" stroke-dasharray="3 5"/><circle cx="350" cy="30" r="6" fill="#ff2b2b" stroke="none"/></svg>`,
+  demos:`<svg viewBox="0 0 400 250" fill="none" stroke="#fff" stroke-width="1.2"><rect x="50" y="30" width="300" height="190"/><path d="M50 56h300"/>${[0,1,2].map(i=>`<circle cx="${66+i*14}" cy="43" r="4"/>`).join('')}<rect x="70" y="76" width="90" height="124"/><path d="M180 82h150M180 100h120M180 118h140"/><rect x="180" y="140" width="150" height="60" fill="#fff" opacity=".12"/><path d="M262 166l26 54 8-22 22-8z" fill="#ff2b2b" stroke="none"/></svg>`,
+  about:`<svg viewBox="0 0 400 500" fill="none" stroke="#fff" stroke-width="1"><circle cx="200" cy="250" r="160" opacity=".35"/><ellipse cx="200" cy="250" rx="160" ry="60" opacity=".25"/><ellipse cx="200" cy="250" rx="60" ry="160" opacity=".25"/>${Array.from({length:46},(_, i)=>{const a=i*2.4,r=150*Math.sqrt((i+.5)/46);return `<circle cx="${(200+r*Math.cos(a)).toFixed(1)}" cy="${(250+r*Math.sin(a)).toFixed(1)}" r="${i%7?2.2:4}" fill="${i%5?'#fff':'#ff2b2b'}" stroke="none"/>`}).join('')}</svg>`
+};
+const pic = c => c.key === 'videos' ? `<div class="trio">${['meetings','japan','kitty-install'].map(n => `<video data-auto muted loop playsinline preload="metadata" poster="social/${n}.jpg" src="social/${n}.mp4"></video>`).join('')}</div>`
+  : c.key === 'curriculum' || c.key === 'talks' ? `<div class="reel" data-set="${c.key}" aria-hidden="true"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>`
+  : c.key === 'demos' ? `<video data-auto muted loop playsinline preload="metadata" poster="demos/nyc.jpg" src="demos/nyc.mp4"></video>`
+  : c.ids.length
+  ? `<div class="mosaic">${c.groups.flatMap(g => g.items).filter(i => i.id).slice(0, 4).map(it => `<div>${esc(it.t)}${img(it.id)}</div>`).join('')}</div>`
+  : art[c.key];
+const pad = n => String(n).padStart(2, '0');
+
+/* home */
+const home = document.getElementById('home');
+home.innerHTML = C.map((c, i) => `
+  <section class="slide" id="s-${c.key}" data-i="${i}">
+    <h2><span>${c.name}</span></h2>
+    <div class="meta">
+      <a class="pic" href="#${c.key}" aria-label="Open ${c.name}">${pic(c)}</a>
+      <a class="go" href="#${c.key}">Explore this section →</a>
+    </div>
+    <div class="count" aria-hidden="true"><span class="n"><span>${pad(i + 1)}</span></span><span>/${pad(C.length)}<a href="#${c.key}" tabindex="-1">→</a></span></div>
+  </section>`).join('') + `<nav class="dots" aria-label="Sections">${C.map((c, i) => `<button aria-label="${c.name}" data-go="${i}"></button>`).join('')}</nav>`;
+
+/* home moves one collection at a time, like a slideshow */
+const slides = [...home.querySelectorAll('.slide')], dots = [...home.querySelectorAll('.dots button')];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, busy = false;
+const show = i => { slides.forEach((s, j) => s.classList.toggle('on', j === i)); dots.forEach((d, j) => d.setAttribute('aria-current', j === i)); };
+const go = i => {
+  i = Math.max(0, Math.min(C.length - 1, i));
+  if (i === cur || busy) return;
+  const dir = i > cur ? 1 : -1, a = slides[cur], b = slides[i], T = still ? 0 : 1000, ease = 'cubic-bezier(.7,0,.2,1)';
+  busy = true; b.classList.add('on');
+  const run = (el, kf, delay = 0) => el && el.animate(kf, {duration: T, delay: still ? 0 : delay, easing: ease, fill: 'both'});
+  const lines = s => [s.querySelector('h2 span'), s.querySelector('.count .n span')];
+  lines(a).forEach(el => run(el, [{transform: 'translateY(0)'}, {transform: `translateY(${-dir * 105}%)`}]));
+  lines(b).forEach(el => run(el, [{transform: `translateY(${dir * 105}%)`}, {transform: 'translateY(0)'}], 120));
+  run(a.querySelector('.meta'), [{opacity: 1}, {opacity: 0}]);
+  run(b.querySelector('.meta'), [{opacity: 0}, {opacity: 1}], 250);
+  run(b.querySelector('.meta .pic'), [{clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0 0)'}], 200);
+  cur = i; dots.forEach((d, j) => d.setAttribute('aria-current', j === i));
+  setTimeout(() => { a.classList.remove('on'); a.getAnimations({subtree: true}).forEach(x => x.cancel()); busy = false; }, still ? 0 : T + 250);
+};
+show(0);
+let acc = 0, quiet;
+home.addEventListener('wheel', e => {
+  e.preventDefault();
+  acc += e.deltaY; clearTimeout(quiet); quiet = setTimeout(() => acc = 0, 160);
+  if (Math.abs(acc) > 40 && !busy) { go(cur + Math.sign(acc)); acc = 0; }
+}, {passive: false});
+let ty = null;
+home.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
+home.addEventListener('touchend', e => { if (ty == null) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) go(cur + Math.sign(d)); ty = null; });
+home.addEventListener('click', e => { const d = e.target.closest('[data-go]'); if (d) go(+d.dataset.go); });
+addEventListener('keydown', e => {
+  if (home.style.display === 'none' || idx.classList.contains('on') || player.classList.contains('on')) return;
+  const k = {ArrowDown: 1, PageDown: 1, ' ': 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1}[e.key];
+  if (k) { e.preventDefault(); go(cur + k); }
+});
+
+/* index */
+const idx = document.getElementById('idx'), idxBtn = document.getElementById('idxBtn');
+document.getElementById('idxList').innerHTML = C.map((c, i) => `<li><a href="#${c.key}"><b>${pad(i + 1)}</b><span>${c.name}</span></a></li>`).join('');
+document.getElementById('idxSocial').innerHTML = social.slice(0, 3).map(([l, u]) => ext(u, l)).join(' · ');
+/* index fades in with its names rising one after another, and fades out on close */
+const setIdx = on => {
+  const open = idx.classList.contains('on') && !idx.dataset.closing, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  idxBtn.textContent = on ? '/ Close' : '/ Index'; idxBtn.setAttribute('aria-expanded', on);
+  if (on && !open) {
+    idx.getAnimations().forEach(a => a.cancel()); delete idx.dataset.closing; idx.classList.add('on');
+    if (calm) return;
+    idx.animate([{opacity: 0}, {opacity: 1}], {duration: 380, easing: 'ease-out'});
+    idx.querySelectorAll('li, footer').forEach((el, i) => el.animate([{opacity: 0, transform: 'translateY(36px)'}, {opacity: 1, transform: 'none'}], {duration: 750, delay: 70 + i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'}));
+  } else if (!on && open) {
+    if (calm) { idx.classList.remove('on'); return; }
+    idx.dataset.closing = 1;
+    idx.animate([{opacity: 1}, {opacity: 0}], {duration: 320, easing: 'ease-in', fill: 'forwards'}).onfinish = () => {
+      if (!idx.dataset.closing) return;
+      idx.classList.remove('on'); delete idx.dataset.closing; idx.getAnimations().forEach(a => a.cancel());
+    };
+  }
+};
+idxBtn.onclick = () => setIdx(!(idx.classList.contains('on') && !idx.dataset.closing));
+idx.addEventListener('click', e => { if (e.target.closest('a')) setIdx(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setIdx(false); });
+
+/* collection pages */
+/* the claude.ai copy holds 256 MB at most, so there only talks marked lite are hosted; elsewhere every talk is */
+const inArtifact = !/^https?:$/.test(location.protocol) || /claude|anthropic|usercontent/i.test(location.hostname);
+const short = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
+const card = (it, g) => {
+  if (it.social) return `<div class="card social" role="button" tabindex="0" aria-label="Play ${esc(it.t)}" data-href="${it.post}" data-watch data-src="${it.v}.mp4"><div class="thumb"><video muted loop playsinline preload="metadata" poster="${it.v}.jpg" src="${it.v}.mp4"${it.fit ? ` style="object-fit:${it.fit}"` : ''}></video><span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="views">${[[it.views, it.yt ? 'YouTube' : 'LinkedIn'], [it.tiktok, 'TikTok']].filter(([n]) => n).map(([n, w]) => `<span><b>${short(n)}</b> ${w}</span>`).join('')}</p></div>`;
+  if (it.demo) return `<article class="card demo"><div class="thumb"><video muted loop playsinline preload="metadata" poster="${it.poster}" src="${it.v}"${it.fit ? ` style="object-fit:${it.fit};background:#000"` : ''}></video><span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><a class="more" href="${it.post}" target="_blank" rel="noopener">${it.postLabel || 'Read the post ↗'}</a></article>`;
+  if (it.event) return `<div class="card event"><div class="thumb${it.photo ? '' : ' mark'}">${it.photo ? `<img src="${it.photo}" alt="Angelik at ${esc(it.ev)}" loading="lazy">` : it.logo ? `<img class="logo" src="${it.logo}" alt="${esc(it.ev)} logo" loading="lazy">` : `<b>${esc(it.ev)}</b>`}<span>${it.photo ? esc(it.ev) : 'At the event'}</span></div><h4>${esc(it.t || it.ev)}</h4><p>${esc(it.t ? it.ev + ' · ' + it.when : it.when)}</p></div>`;
+  if (it.ghost) return `<div class="card ghost"><div class="thumb">To be added</div><h4>${esc(it.t)}</h4></div>`;
+  const url = it.id ? yt(it.id) : it.url;
+  const sub = it.sub || (it.url ? 'Google Drive' : 'YouTube');
+  const inner = `<div class="thumb">${it.id ? img(it.id) : ''}<span>${it.id ? esc(g) : (it.url ? 'Video file' : 'Recording coming soon')}</span></div><h4>${esc(it.t)}</h4><p>${esc(sub)}</p>`;
+  const own = it.parts && (it.lite || !inArtifact) ? Array.from({length: it.parts}, (_, i) => `talks/full/${it.id}_${i + 1}.mp4`).join('|') : '';
+  return url ? `<a class="card" href="${url}" target="_blank" rel="noopener" data-watch${own ? ` data-src="${own}"` : ''}>${inner}</a>` : `<div class="card">${inner}</div>`;
+};
+document.getElementById('pages').innerHTML = C.map((c, i) => {
+  const n = C[(i + 1) % C.length];
+  return `<section class="page" id="p-${c.key}" aria-label="${c.name}">
+    <div class="top"><h1>${c.name}</h1><div class="pic">${pic(c)}</div></div>
+    <p class="lede" data-lede>${esc(c.lede)}</p>
+    ${c.pointer ? `<p class="pointer">Looking for full tutorials and lessons? They live in <a href="#curriculum">Curriculum →</a></p>` : ''}
+    ${c.groups.map(g => `<div class="group"><h3>${g.href ? `<a class="glink" href="${g.href}" target="_blank" rel="noopener">${esc(g.name)} ↗</a>` : esc(g.name)}<small>${esc(g.note)} · ${g.items.length}</small></h3><div class="grid${g.wide ? ' wide' : ''}${g.social ? ' tall' : ''}">${g.items.map(it => card(it, g.name)).join('')}</div></div>`).join('')}
+    <div class="next"><a href="#${n.key}"><small>Next section · ${pad((i + 1) % C.length + 1)}</small>${n.name} →</a></div>
+  </section>`;
+}).join('');
+
+/* reel: short silent moments from five videos, shuffled, one after another */
+const lessonClips = ['9GxEqUOEkyU_01','9GxEqUOEkyU_02','RMTc22YgZ0E_03','RMTc22YgZ0E_04','WlmxcqDwJmY_05','WlmxcqDwJmY_06','cqyd64zamGc_07','cqyd64zamGc_08','NfxLWkYDX_s_09','NfxLWkYDX_s_10'].map(n => 'reel/' + n + '.mp4');
+const talkClips = ['awe_1','awe_2','awe_3','awe_4','awe_5','dolby_a'].map(n => 'talkreel/' + n + '.mp4');
+/* where my face is in each talk clip, 4 samples a second (0-1 of the frame), so the crop can follow me */
+const talkTrack = {"awe_1":{"x":[0.51,0.503,0.495,0.481,0.467,0.454,0.445,0.44,0.439,0.44,0.44,0.441,0.442,0.443,0.444,0.446,0.448,0.449,0.45,0.45,0.45,0.451,0.452,0.453,0.454,0.455,0.456,0.457,0.458,0.458,0.458,0.458],"y":[0.198,0.198,0.2,0.203,0.206,0.211,0.216,0.219,0.222,0.224,0.225,0.225,0.225,0.225,0.223,0.222,0.221,0.219,0.218,0.217,0.217,0.216,0.216,0.216,0.216,0.213,0.212,0.214,0.21,0.211,0.212,0.213]},"awe_2":{"x":[0.538,0.538,0.538,0.539,0.54,0.542,0.545,0.547,0.55,0.552,0.553,0.554,0.555,0.556,0.558,0.559,0.56,0.561,0.561,0.562,0.562,0.556,0.544,0.514,0.483,0.467,0.469,0.482,0.5,0.514,0.522,0.513],"y":[0.294,0.286,0.28,0.272,0.269,0.273,0.277,0.282,0.285,0.279,0.269,0.265,0.263,0.261,0.266,0.271,0.275,0.278,0.283,0.289,0.296,0.306,0.316,0.327,0.333,0.334,0.335,0.336,0.334,0.337,0.34,0.342]},"awe_3":{"x":[0.384,0.384,0.385,0.392,0.405,0.421,0.437,0.453,0.463,0.467,0.468,0.469,0.469,0.467,0.465,0.464,0.462,0.46,0.462,0.467,0.467,0.466,0.462,0.45,0.437,0.429,0.431,0.456,0.493,0.505,0.526,0.547],"y":[0.312,0.31,0.309,0.307,0.306,0.306,0.307,0.308,0.308,0.308,0.309,0.309,0.31,0.315,0.317,0.32,0.323,0.324,0.322,0.321,0.321,0.326,0.327,0.333,0.336,0.334,0.328,0.327,0.318,0.317,0.317,0.315]},"awe_4":{"x":[0.375,0.373,0.372,0.369,0.366,0.362,0.361,0.365,0.37,0.371,0.368,0.364,0.361,0.377,0.417,0.466,0.506,0.529,0.53,0.507,0.479,0.459,0.457,0.462,0.469,0.48,0.504,0.545,0.579,0.601,0.626,0.643],"y":[0.315,0.316,0.326,0.326,0.322,0.319,0.315,0.301,0.296,0.296,0.296,0.298,0.303,0.31,0.314,0.312,0.307,0.302,0.298,0.296,0.302,0.304,0.304,0.302,0.301,0.301,0.308,0.314,0.321,0.322,0.322,0.319]},"awe_5":{"x":[0.501,0.502,0.501,0.5,0.498,0.493,0.489,0.485,0.48,0.477,0.476,0.475,0.473,0.469,0.465,0.459,0.454,0.451,0.45,0.45,0.45,0.448,0.447,0.447,0.446,0.447,0.447,0.447,0.446,0.446,0.445,0.444],"y":[0.288,0.289,0.289,0.29,0.291,0.29,0.291,0.291,0.29,0.289,0.287,0.286,0.283,0.282,0.283,0.284,0.285,0.286,0.288,0.289,0.29,0.291,0.291,0.292,0.291,0.291,0.291,0.293,0.293,0.294,0.293,0.293]},"dolby_a":{"x":[0.46,0.458,0.456,0.453,0.449,0.448,0.446,0.445,0.441,0.436,0.426,0.414,0.401,0.395,0.394,0.397,0.402,0.41,0.413,0.415,0.415,0.405,0.396,0.387,0.379,0.374,0.378,0.38,0.381,0.383,0.385,0.39,0.397,0.404,0.41,0.414,0.412,0.409,0.404,0.396,0.386,0.378,0.37,0.367,0.367,0.37,0.372,0.378],"y":[0.481,0.478,0.477,0.475,0.47,0.471,0.472,0.474,0.475,0.474,0.477,0.482,0.489,0.493,0.497,0.5,0.503,0.502,0.504,0.511,0.507,0.5,0.497,0.496,0.492,0.492,0.496,0.499,0.5,0.5,0.501,0.499,0.494,0.491,0.49,0.483,0.481,0.48,0.479,0.48,0.487,0.496,0.504,0.511,0.514,0.512,0.508,0.504]}};
+const follow = el => {
+  const m = /talkreel\/(\w+)\.mp4/.exec(el.currentSrc || el.src), t = m && talkTrack[m[1]];
+  if (!t || !el.videoWidth) return;
+  const f = Math.min(t.x.length - 1, el.currentTime * 4), i = Math.floor(f), j = Math.min(i + 1, t.x.length - 1), u = f - i;
+  const x = t.x[i] + (t.x[j] - t.x[i]) * u, y = t.y[i] + (t.y[j] - t.y[i]) * u;
+  const cw = el.clientWidth, ch = el.clientHeight, k = Math.max(cw / el.videoWidth, ch / el.videoHeight), W = el.videoWidth * k, H = el.videoHeight * k;
+  const c = v => Math.min(1, Math.max(0, v));
+  const px = W - cw > 1 ? c((cw / 2 - x * W) / (cw - W)) : .5, py = H - ch > 1 ? c((ch * .38 - y * H) / (ch - H)) : .5;
+  el.style.objectPosition = `${(px * 100).toFixed(2)}% ${(py * 100).toFixed(2)}%`;
+};
+document.querySelectorAll('.reel').forEach(r => {
+  const clips = r.dataset.set === 'talks' ? talkClips : lessonClips;
+  const v = [...r.querySelectorAll('video')];
+  let order = [], k = 0, a = 0;
+  const next = () => { if (!order.length || k >= order.length) { const last = order[order.length - 1]; order = [...clips].sort(() => Math.random() - .5); if (order[0] === last) order.push(order.shift()); k = 0; } return order[k++]; };
+  const visible = () => r.getClientRects().length && getComputedStyle(r.closest('.slide,.page') || r).visibility !== 'hidden' && !(r.closest('.page') && !r.closest('.page').classList.contains('on'));
+  v[0].src = next(); v[1].src = next();
+  v[0].classList.add('on');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.forEach((el, i) => el.addEventListener('ended', () => {
+    const o = v[1 - i];
+    o.currentTime = 0; o.play().catch(() => {}); o.classList.add('on'); el.classList.remove('on');
+    a = 1 - i;
+    setTimeout(() => { el.src = next(); el.load(); }, 700);
+  }));
+  const tick = () => { const cur = v[a]; if (visible()) { if (cur.paused) cur.play().catch(() => {}); } else if (!cur.paused) cur.pause(); };
+  setInterval(tick, 400); tick();
+  if (r.dataset.set === 'talks') { const loop = () => { v.forEach(follow); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+});
+
+/* demos: play on hover (in view on touch screens); the home slide's demo plays while its slide is showing */
+const shown = el => !!el.getClientRects().length && !el.closest('.slide:not(.on)') && !(el.closest('.page') && !el.closest('.page.on'));
+const hover = matchMedia('(hover: hover)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.card.demo,.card.social').forEach(c => {
+  const v = c.querySelector('video');
+  const on = () => { v.play().catch(() => {}); c.classList.add('playing'); }, off = () => { v.pause(); c.classList.remove('playing'); };
+  if (hover) { c.addEventListener('mouseenter', on); c.addEventListener('mouseleave', off); }
+  else if (!calm) new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), {threshold: .6}).observe(c);
+});
+if (!calm) setInterval(() => document.querySelectorAll('video[data-auto]').forEach(v => { if (shown(v)) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); }), 400);
+
+/* video player: plays inside the page where the host allows embeds; the claude.ai preview does not, so there cards open a new tab */
+const player = document.getElementById('player'), plF = document.getElementById('plF');
+const canEmbed = () => window.PLAYER ?? (/^https?:$/.test(location.protocol) && !/claude|anthropic|usercontent/i.test(location.hostname));
+const embedUrl = u => {
+  let m = u.match(/youtube\.com\/watch\?v=([\w-]+)/);
+  if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0';
+  m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+  return null;
+};
+let plBack = null;
+/* the player eases shut: the video shrinks back a little while everything fades */
+let closing = false;
+const closePlayer = () => {
+  if (!player.classList.contains('on') || closing) return;
+  const done = () => { closing = false; player.classList.remove('on'); player.getAnimations({subtree: true}).forEach(a => a.cancel()); plF.innerHTML = ''; document.body.style.overflow = ''; plBack && plBack.focus({preventScroll: true}); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  closing = true;
+  plF.querySelector('video')?.pause();
+  player.querySelector('.box').animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'scale(.9)'}], {duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'});
+  player.animate([{opacity: 1}, {opacity: 0}], {duration: 460, easing: 'ease-in-out', fill: 'forwards'}).onfinish = done;
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('.card[data-watch]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const own = a.dataset.src, src = own ? null : canEmbed() && embedUrl(a.href);
+  if (!own && !src) return;
+  e.preventDefault();
+  plBack = a;
+  document.getElementById('plT').textContent = a.querySelector('h4').textContent;
+  player.classList.toggle('own', !!own);
+  if (own) {
+    a.querySelector('video')?.pause();
+    /* long talks are stored in parts; play them back to back */
+    const parts = own.split('|'); let n = 0;
+    plF.innerHTML = `<video controls autoplay playsinline src="${parts[0]}"></video>`;
+    if (parts.length > 1) plF.firstChild.addEventListener('ended', e => { if (++n < parts.length) { e.target.src = parts[n]; e.target.play().catch(() => {}); } });
+  }
+  else plF.innerHTML = `<iframe src="${src}" title="${esc(a.querySelector('h4').textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  plF.firstChild.addEventListener('mouseenter', () => ['cur', 'dot'].forEach(id => document.getElementById(id).classList.remove('on')));
+  player.classList.add('on');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) player.querySelector('.box').animate([{opacity: 0, transform: 'scale(.92)'}, {opacity: 1, transform: 'none'}], {duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)'});
+  document.body.style.overflow = 'hidden';
+  document.getElementById('plX').focus();
+});
+document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.card[data-src]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
+document.getElementById('plX').onclick = closePlayer;
+player.addEventListener('click', e => { if (!e.target.closest('video, iframe, .bar button')) closePlayer(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closePlayer(); });
+
+/* cursor */
+if (matchMedia('(pointer: fine)').matches) {
+  const cur = document.getElementById('cur'), dot = document.getElementById('dot');
+  document.documentElement.classList.add('cur');
+  let mx = -100, my = -100, rx = -100, ry = -100, sc = 1, want = 1, raf = 0;
+  const loop = () => {
+    rx += (mx - rx) * .2; ry += (my - ry) * .2; sc += (want - sc) * .2;
+    cur.style.transform = `translate3d(${rx}px,${ry}px,0) scale(${sc})`;
+    raf = Math.abs(mx - rx) + Math.abs(my - ry) + Math.abs(want - sc) > .05 ? requestAnimationFrame(loop) : 0;
+  };
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (!cur.classList.contains('on')) { rx = mx; ry = my; }
+    dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+    cur.classList.add('on'); dot.classList.add('on');
+    const t = e.target.closest ? e.target : document.body, watch = !!t.closest('[data-watch]');
+    cur.classList.toggle('watch', watch);
+    want = !watch && t.closest('a,button,canvas,[role=button],label,summary') ? 1.9 : 1;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, {passive: true});
+  document.documentElement.addEventListener('mouseleave', () => { cur.classList.remove('on'); dot.classList.remove('on'); });
+}
+
+/* about */
+document.getElementById('exp').innerHTML = [
+  ['2025 —','Retool · Sr. Developer Advocate','New York City · AI agents, AI AppGen, integrations, educational content',[
+    'Own and launched Retool’s first public, video-based developer education program, delivering 20+ technical videos on AI fundamentals, MCPs, agents, agentic workflows, prompt building and platform integrations, used across product launches, onboarding, sales enablement, campaigns and Retool University.',
+    'Partner cross-functionally with Product, Engineering, PMM, Demand Gen and Partnerships to align developer content and demos with educational needs, gather feedback and improve the developer experience.',
+    'Actively engage with the developer community through forums, launch-day interactions, webinars and live build-along events, and represent the product at conferences by speaking at AWS re:Invent, PyCon, Ai4 and self-hosted community events.']],
+  ['2023 — 25','Inworld AI · Developer Relations Engineer','Remote · Generative AI, gaming & storytelling, developer adoption',[
+    'Built and led the educational video curriculum division, guiding users in designing AI NPCs in Unity and Unreal, and facilitating cross-functional collaboration and stakeholder involvement through SCRUM sprints and iterative feedback loops.',
+    'Created technical demos showcasing key features and SDK integrations, keeping them aligned with project goals and solving complex technical challenges for partners.',
+    'Managed a Discord community of 7k+ users, providing continuous support, gathering feedback and relaying insights to improve workflows and product development.',
+    'Worked closely with partners to identify and mitigate risks, enhancing their developer experience and driving successful project outcomes.']],
+  ['2022 — 23','Dolby Laboratories · Sr. Developer Advocate','San Francisco · Virtual worlds, educational content, public speaking, community',[
+    'Created end-to-end developer educational video content, from pre-production through post-production, to deepen developers’ understanding of the APIs; designed workshops, how-to guides and blog posts to teach best technical practices, and directed product release videos.',
+    'Cultivated the growth of the developer community by engaging in online forums and organizing in-person events such as hackathons and meetups.',
+    'Served as the public face and advocate for developers at conferences, community meetups and customer meetings, championing our products and offerings.',
+    'Championed developers’ needs by collecting and delivering feedback to the product team, improving documentation and contributing to open-source sample applications.',
+    'Identified and pursued opportunities for events, integrations, partnerships and other community-focused work.']]
+].map(([y, r, m, b]) => `<div style="grid-template-columns:120px minmax(0,1fr)"><span>${y}</span><div><b style="font-size:19px">${r}</b><span style="display:block;margin-top:2px">${m}</span><ul style="max-width:70ch">${b.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+document.getElementById('skills').innerHTML = [
+  ['AI','Gen AI, Agents, Agentic Workflows, MCPs, Tools, Prompt Engineering, AppGen, Claude Code, Cursor, Codex'],
+  ['Front-end','HTML, CSS, JavaScript, React'],
+  ['Backend','Python, Java, C++, SQL, REST APIs, Software Architecture, OOP'],
+  ['Cloud','AWS, API Integration, Database Management'],
+  ['Interactive','Unity, Unreal Engine, Game Development, Interactive AI Characters, Motion Capture, Animation, 3D Modeling'],
+  ['DevRel','Technical Content, Technical Writing, Sample Apps, SDK Guides, Customer Demos, Developer Education, Webinars, Public Speaking, Community Growth'],
+  ['Tools','GitHub, JIRA, Confluence, Miro, Figma, After Effects, Premiere Pro, OBS'],
+  ['Languages','Spanish and English (native), French (professional)']
+].map(([k, v]) => `<div style="grid-template-columns:120px minmax(0,1fr)"><span>${k}</span><div class="tags">${v.split(', ').map(t => `<span>${t}</span>`).join('')}</div></div>`).join('');
+
+document.getElementById('awards').innerHTML = [
+  ['2019','Forbes Under 30 Scholar'],['2019','BlackRock Hallac Scholar'],['2019','Best Documentary Overall (September 12th)'],['2019','Career Prep Fellow'],
+  ['2018','Intel RISE Scholar'],['2018','Mexico’s Fiji finalist'],
+  ['2017','Georgia Tech’s College of Computing Outstanding Freshman'],['2016 — 17','Intel Excellence in Computer Science'],
+  ['2015 — 17','Intel International Science & Engineering Fair (ISEF) finalist'],['2017','Great Minds in STEM HENAAC Scholars'],
+  ['2017','The US Air Force Outstanding Science and Engineering Fair Project'],['2017','The Office of Naval Research Naval Science Award'],
+  ['2015 — 17','Puerto Rico Metropolitan Science Fair Grand Award'],['2017','ASU Walton Sustainability Solutions Award'],
+  ['2017','ASM Materials Most Outstanding Exhibit in Materials Science Award'],['2016 — 17','Peru’s CIENTEC finalist'],
+  ['2017','Mexico’s International Forum on Science, Technology & Innovation finalist'],['2017','Intellectual Honors — The American Psychological Association'],
+  ['2015 — 16','America’s Top 50 Projects'],['2016','Grand Award and highest presentation score, 1er International Science Forum in Puerto Rico'],
+  ['2016','International Science Forum in Puerto Rico, Jóvenes Científicos por Puerto Rico'],['2015','NCWIT Aspirations in Computing National Winner'],
+  ['2015','Yale Science & Engineering Association, Most Outstanding Exhibit in Computer Science, Engineering, Physics, or Chemistry'],
+  ['2015','Kinesis Foundation Scholar'],['2014 — 15','NCWIT Aspirations in Computing Affiliate, Puerto Rico & US Virgin Islands Winner'],
+  ['2012','Bronze Medal — VEX Robotics World Championship']
+].map(([y, t]) => `<div><span>${y}</span><b>${esc(t)}</b></div>`).join('');
+
+document.getElementById('press').innerHTML = [
+  ['Forbes','Drawing Her Own Doors To Opportunities In Tech','https://www.forbes.com/sites/forbeseq/2021/01/06/drawing-her-own-doors-to-opportunities-in-tech/'],
+  ['Women Tech Summit','Meet the Speaker — Angelik Laboy','https://womentechsummit.medium.com/meet-the-speaker-angelik-laboy-c7a2611bc925']
+].map(([s, t, u]) => `<div><span>${s}</span>${ext(u, `<b>${t} →</b>`)}<span></span></div>`).join('');
+document.getElementById('social').innerHTML = social.map(([l, u]) => ext(u, l)).join('');
+
+/* word-by-word reveal on the big statement */
+document.querySelectorAll('[data-lede]').forEach(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span>${esc(w)}</span>`).join(' '); });
+const reveal = () => {
+  const p = document.querySelector('.page.on [data-lede]');
+  if (!p) return;
+  const r = p.getBoundingClientRect(), h = innerHeight;
+  const prog = Math.min(1, Math.max(0, (h * .85 - r.top) / (r.height + h * .35)));
+  const ws = p.children, k = Math.round(prog * ws.length);
+  for (let j = 0; j < ws.length; j++) ws[j].classList.toggle('lit', j < k);
+};
+addEventListener('scroll', reveal, {passive:true});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-lede] span').forEach(s => s.classList.add('lit'));
+
+/* routing on #name */
+const ease = 'cubic-bezier(.2,.7,.2,1)', calmNav = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const swap = h => {
+  const page = document.getElementById('p-' + h);
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p === page));
+  home.style.display = page ? 'none' : '';
+  setIdx(false);
+  scrollTo(0, 0);
+  if (page) reveal();
+  return page;
+};
+/* sections fade out, then the next one fades and rises in, title a beat behind */
+let leaving = 0;
+const route = (h = location.hash.slice(1), soft = true) => {
+  const now = document.querySelector('.page.on') || home;
+  if (!soft || calmNav) return swap(h);
+  clearTimeout(leaving);
+  now.animate([{opacity: 1}, {opacity: 0, transform: now === home ? 'none' : 'translateY(-14px)'}], {duration: 300, easing: 'ease-in', fill: 'forwards'});
+  leaving = setTimeout(() => {
+    now.getAnimations().forEach(a => a.cancel());
+    const page = swap(h), el = page || home;
+    el.animate([{opacity: 0, transform: page ? 'translateY(26px)' : 'none'}, {opacity: 1, transform: 'none'}], {duration: 750, easing: ease});
+    const t = page && page.querySelector('h1');
+    if (t) t.animate([{opacity: 0, transform: 'translateY(24%)'}, {opacity: 1, transform: 'none'}], {duration: 950, delay: 90, easing: ease, fill: 'backwards'});
+  }, 300);
+};
+addEventListener('hashchange', () => route());
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const h = a.getAttribute('href').slice(1);
+  route(h);
+  try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (_) {}
+});
+route(undefined, false);
+
+}
+</script>
+</body>
+</html>
