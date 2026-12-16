@@ -120,6 +120,124 @@ header a:hover,header button:hover{opacity:.6}
 .kit .io i{font-style:normal;color:var(--accent)}
 .kit .stack{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.kit .stack span{font-size:12px;border:1px solid var(--line);padding:3px 8px;color:var(--soft)}
 .kit .srt{margin:0;font:400 12px/1.45 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;color:#e8e8e8}.kit .srt b{font-weight:400;color:#8a8a8a}.kit .srt i{font-style:normal;color:#8fb8d8}
+/* toolkit case study sheet */
+.sheetbox .stack.logos span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 10px}.sheetbox .stack.logos img{width:18px;height:18px}
+.sheetbox .credit{margin:10px 0 0;font-size:15px;color:var(--soft)}.sheetbox .credit a{color:var(--ink);border-bottom:1px solid currentColor}.sheetbox .credit a:hover{color:var(--accent)}
+/* build timeline: a center line with circles, and a card for each step on alternating sides */
+.vt{--vp:0px;position:relative;list-style:none;margin:8px 0 0;padding:6px 0 0}
+.vt::before,.vt::after{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;border-radius:2px}
+.vt::before{bottom:18px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.vt::after{height:var(--vp);background:linear-gradient(var(--accent),#5aa7e0);transition:height .25s linear;box-shadow:0 0 12px rgba(16,104,168,.35)}
+.vt-item{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;margin-bottom:18px}
+.vt-dot{grid-column:2;justify-self:center;position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);transition:border-color .4s,background .4s,color .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.vt-dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:scale(.6)}
+.in .vt-dot{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.08)}
+.in .vt-dot::after{animation:vtRing .9s ease-out}
+@keyframes vtRing{0%{opacity:.7;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}
+.vt-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px;box-shadow:0 10px 30px -18px rgba(10,30,50,.35);opacity:.35;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;outline:none}
+.vt-item.l .vt-card{grid-column:1;grid-row:1;transform:translateX(-22px)}
+.vt-item.r .vt-card{grid-column:3;grid-row:1;transform:translateX(22px)}
+.vt-item.l .vt-dot,.vt-item.r .vt-dot{grid-row:1}
+.vt-card::before{content:"";position:absolute;top:50%;width:18px;height:2px;background:var(--line);transition:background .4s}
+.vt-item.l .vt-card::before{right:-19px}.vt-item.r .vt-card::before{left:-19px}
+.in .vt-card{opacity:1;transform:none}.in .vt-card::before{background:var(--accent)}
+.vt-card:hover,.vt-card:focus-visible{transform:translateY(-3px)!important;box-shadow:0 18px 36px -18px rgba(10,60,110,.45);border-color:rgba(16,104,168,.45)}
+.vt-k{display:block;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.vt-card b{display:block;font-weight:500;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.vt-card p{margin:0;font-size:15px;line-height:1.5;opacity:.8}
+.vt-end{display:grid;grid-template-columns:1fr 64px 1fr;margin:0}
+.vt-card{--tilt:-1.1deg}.vt-item.r .vt-card{--tilt:1.1deg}
+.vt-item.l .vt-card,.vt-item.r .vt-card{rotate:var(--tilt)}
+.vt-card:hover,.vt-card:focus-visible{rotate:0deg}
+.vt-tape{position:absolute;top:-9px;left:50%;width:62px;height:18px;margin-left:-31px;background:rgba(143,184,216,.45);border-left:1px dashed rgba(255,255,255,.7);border-right:1px dashed rgba(255,255,255,.7);rotate:-3deg}
+.vt-item.r .vt-tape{rotate:4deg}
+.vt-ic{float:right;width:38px;height:38px;border-radius:10px;background:rgba(16,104,168,.08);color:var(--accent);display:grid;place-items:center;margin:0 0 6px 12px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.vt-ic svg{width:21px;height:21px}
+.in .vt-ic{transform:rotate(-8deg)}.vt-card:hover .vt-ic{transform:rotate(0) scale(1.08)}
+.vt-card mark{background:linear-gradient(transparent 58%,rgba(90,167,224,.35) 58%) no-repeat 0 0/0% 100%;color:inherit;transition:background-size .8s cubic-bezier(.2,.7,.2,1) .25s;padding:0 2px;margin:0 -2px}
+.in .vt-card mark{background-size:100% 100%}
+.vt-end{position:relative;align-items:center}
+.vt-end .vt-dot{width:16px;height:16px;border-width:2px}
+.vt-stamp{grid-column:2;grid-row:1;justify-self:center;position:relative;top:34px;font:600 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);border-radius:6px;padding:8px 12px 7px;rotate:-8deg;opacity:0;scale:1.6;white-space:nowrap;transition:opacity .25s,scale .45s cubic-bezier(.3,1.7,.5,1)}
+.vt-end.in .vt-stamp{opacity:.9;scale:1}
+.vt{padding-bottom:46px}
+@media(max-width:640px){.vt-stamp{grid-column:2;justify-self:start;top:0;margin-left:6px}.vt{padding-bottom:10px}}
+@media(max-width:640px){
+ .vt::before,.vt::after{left:22px}
+ .vt-item,.vt-end{grid-template-columns:44px 1fr;gap:0 14px}
+ .vt-dot,.vt-item.l .vt-dot,.vt-item.r .vt-dot{grid-column:1}
+ .vt-item.l .vt-card,.vt-item.r .vt-card{grid-column:2;transform:translateX(16px)}
+ .vt-item .vt-card::before{left:-15px!important;right:auto!important;width:14px}
+ .vt-end .vt-dot{margin-left:7px}
+}
+.sheetbox .inside{margin:0;display:grid;border-top:1px solid var(--line)}
+.sheetbox .inside > div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sheetbox .inside dt{font:500 12px/1.6 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sheetbox .inside dd{margin:0;font-size:15px;line-height:1.55;opacity:.85}
+.sheetbox .get .alt{font-size:14px;color:var(--ink);justify-self:start;border-bottom:1px solid currentColor}.sheetbox .get .alt:hover{color:var(--accent)}
+@media(max-width:640px){.sheetbox .inside > div{grid-template-columns:1fr;gap:4px}}
+.sheetbox .pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.sheetbox .pts li{position:relative;padding-left:30px;font-size:16px;line-height:1.5}
+.sheetbox .pts li::before{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600}
+.sheetbox .pain li::before{content:"✕";background:#fdecea;color:#c0392b}
+.sheetbox .win li::before{content:"✓";background:rgba(16,104,168,.1);color:var(--accent)}
+.sheetbox .pull{margin:24px 0 0;padding:18px 22px;border-left:3px solid var(--accent);background:#f6f8fb}
+.sheetbox .pull p{margin:0;font-size:16px;line-height:1.6;font-style:italic;opacity:.85}
+.sheetbox .pull cite{display:block;margin-top:8px;font:normal 500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.draftnote{margin:0 0 18px;padding:10px 14px;background:#fff6d6;border:1px solid #e9cf6a;font-size:14px}
+.kit .more-kit{margin:12px 0 0;font-size:15px;color:var(--soft)}
+.kit.has-story{cursor:pointer}.kit.has-story .more-kit{color:var(--ink)}.kit.has-story:hover .more-kit{color:var(--accent)}
+#sheet{position:fixed;inset:0;z-index:61;display:none;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);overflow-y:auto;padding:clamp(20px,5vh,60px) var(--pad)}
+#sheet.on{display:block}
+.sheetbox{position:relative;max-width:860px;margin:0 auto;background:var(--bg);border:1px solid var(--line);padding:clamp(24px,4vw,56px)}
+.sheetx{all:unset;cursor:pointer;position:absolute;top:22px;right:24px;font-size:15px}.sheetx:hover{color:var(--accent)}
+.sheet-hero{position:relative;aspect-ratio:16/7;background:#111;margin:22px 0 28px;overflow:hidden}
+.sheet-hero .art{inset:24px 28px}
+.sheetbox h2{font-size:clamp(34px,4.6vw,64px);line-height:.95;letter-spacing:-.05em;font-weight:400;margin:6px 0 0}
+.sheetbox .kind{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sheetbox h3{font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:34px 0 10px}
+.sheetbox p.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45;letter-spacing:-.01em;max-width:62ch;margin:0}
+.sheetbox ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.sheetbox ol.steps li{display:grid;grid-template-columns:56px 1fr;gap:0 14px;padding:16px 0;border-top:1px solid var(--line);counter-increment:s}
+.sheetbox ol.steps li::before{content:counter(s,decimal-leading-zero);font:400 13px/1.6 "IBM Plex Mono",ui-monospace,monospace;color:var(--accent)}
+.sheetbox ol.steps b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+.sheetbox ol.steps span{color:var(--ink);opacity:.78;line-height:1.5}
+.sheetbox .stack{display:flex;flex-wrap:wrap;gap:8px}.sheetbox .stack span{font-size:14px;border:1px solid var(--line);padding:5px 10px}
+.sheetbox .get{margin-top:34px;padding:22px;border:1px solid var(--accent);display:grid;gap:8px}
+.sheetbox .get a{font-size:18px;color:var(--accent)}.sheetbox .get a:hover{text-decoration:underline}
+.sheetbox .get small{color:var(--soft);font-size:14px;line-height:1.5}
+/* toolkit picture: editing timeline */
+.rig{position:absolute;inset:0;background:#0d0d0e;color:#d9d9d9;font:400 clamp(9px,.78vw,12px)/1.3 "IBM Plex Mono",ui-monospace,monospace;display:grid;grid-template-rows:1fr auto;gap:10px;padding:12px}
+.rig-top{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;min-height:0}
+.rig-mon{position:relative;background:radial-gradient(120% 90% at 30% 20%,#23364a 0,#121a24 55%,#0b0e13 100%);overflow:hidden;display:grid;place-items:center}
+.rig-rec{position:absolute;left:8px;top:7px;color:#ff5a4f;letter-spacing:.1em}.rig.paused .rig-rec{opacity:0}
+.rig-rec{animation:rigBlink 1.2s steps(2) infinite}@keyframes rigBlink{50%{opacity:.25}}
+.rig-tc{position:absolute;right:8px;top:7px;color:#9fb3c6}
+.rig-shot b{font-weight:500;font-size:clamp(16px,2.1vw,34px);letter-spacing:.14em;color:#fff;font-family:Inter,system-ui,sans-serif;transition:opacity .3s,transform .3s}
+.rig-shot b.swap{opacity:0;transform:translateY(8px)}
+.rig-cap{position:absolute;left:8%;right:8%;bottom:9px;margin:0;text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:clamp(10px,.95vw,14px)}
+.rig-cap span{background:rgba(0,0,0,.65);padding:2px 6px}
+.rig-log{list-style:none;margin:0;padding:8px 9px;background:#141416;border:1px solid #232326;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+.rig-log li{color:#8a8a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:rigIn .4s both}
+.rig-log li b{color:#e8e8e8;font-weight:400}.rig-log li i{font-style:normal;color:#5fd38d}
+.rig-log li:last-child b{color:#8fc3f0}
+@keyframes rigIn{from{opacity:0;transform:translateY(6px)}}
+.rig-tl{position:relative;display:grid;gap:4px;padding-top:16px}
+.rig-ruler{position:absolute;left:28px;right:0;top:0;height:12px;border-bottom:1px solid #2a2a2d}
+.rig-ruler em{position:absolute;top:0;font-style:normal;color:#8fc3f0;font-size:.85em;padding-left:5px;border-left:1px solid #8fc3f0;line-height:11px}
+.rig-tr{display:grid;grid-template-columns:24px 1fr;gap:4px;align-items:center;height:clamp(13px,1.6vw,22px)}
+.rig-tr > span{color:#6c6c70;font-size:.85em}
+.rig-lane{position:relative;height:100%;background:#151517}
+.rig-lane b{position:absolute;top:0;bottom:0;background:#1068a8;color:#e8f3ff;font-weight:400;font-size:.85em;padding-left:5px;display:flex;align-items:center;overflow:hidden;border-radius:2px}
+.rig-lane b.g{background:#3c5a33;color:#cfe8c4}.rig-lane b.c{background:#5b4a7a}
+.rig-wave{display:flex;align-items:center;gap:1px;padding:0 1px}.rig-wave i{flex:1;background:#4f8a6a;border-radius:1px}
+.rig-cover{position:absolute;left:var(--p,0%);right:0;top:16px;bottom:0;margin-left:28px;background:linear-gradient(90deg,rgba(13,13,14,.15),rgba(13,13,14,.88) 2%,rgba(13,13,14,.92));pointer-events:none}
+.rig-head{position:absolute;top:2px;bottom:0;left:calc(28px + (100% - 28px) * var(--pp,0));width:2px;background:#ff5a4f;box-shadow:0 0 10px rgba(255,90,79,.7)}
+.rig-head::before{content:"";position:absolute;top:-2px;left:-4px;border:5px solid transparent;border-top:7px solid #ff5a4f}
+.rig-export{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;height:14px;opacity:0;transition:opacity .4s}
+.rig-export i{height:3px;background:#232326;position:relative;overflow:hidden}.rig-export i::after{content:"";position:absolute;inset:0;width:var(--e,0%);background:#5fd38d}
+.rig.exporting .rig-export{opacity:1}.rig.done .rig-export span{color:#5fd38d}
+.rig.done .rig-shot b{color:#5fd38d}
 .ghost .thumb{background:none;border:1px dashed var(--soft);color:var(--soft)}
 .ghost .thumb::after{display:none}
 .next{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding:40px 0 var(--pad);font-size:clamp(40px,7vw,110px);letter-spacing:-.05em;line-height:1;font-weight:400}
@@ -206,6 +324,7 @@ body:has(#idx.on) header{position:fixed}
   <nav><a href="#about">/ About</a><button id="idxBtn" aria-expanded="false">/ Index</button></nav>
 </header>
 
+<div id="sheet" role="dialog" aria-modal="true" aria-label="How it was built"><article class="sheetbox"><button class="sheetx" aria-label="Close">Close ✕</button><div id="sheetBody"></div></article></div>
 <div id="player" role="dialog" aria-modal="true" aria-label="Video player"><div class="box"><div class="bar"><b id="plT"></b><span><button id="plX">Close ✕</button></span></div><div class="frame" id="plF"></div></div></div>
 <div id="cur" aria-hidden="true"><span>Watch</span></div><div id="dot" aria-hidden="true"></div>
 <main id="home" aria-label="Sections"></main>
@@ -379,18 +498,22 @@ const ghost = n => Array.from({length:n}, (_, i) => ({ghost:true, t:'Item ' + (i
 /* toolkit: the studio pipeline, in the order a video moves through it */
 const kitItems = [
   {kit:'Agent', t:'Community Signal Radar', d:'Scans forum and Slack questions every week and ranks the most-asked topics into video ideas.', io:['Forum + Slack questions', 'Ranked video ideas'],
+   story:{"problem": {"text": "Video ideas were driven by deadlines and trends more than by what builders actually struggled with. The most common questions were scattered across the forum, community Slack and support, with no single view of what came up most.", "pains": ["No reliable way to tell which topics were requested most", "The same question phrased differently, so patterns were easy to miss", "Planning started from a blank page every quarter"]}, "result": {"text": "Content planning now starts from evidence.", "points": ["A weekly, ranked list of the questions builders ask most", "Every video idea links back to the real questions behind it", "Prioritization conversations backed by data instead of instinct"]}, "why": "Honestly, a lot of video ideas used to come from whatever was due next week. But the best ideas were already sitting in the forum and in support, the same questions asked over and over by people who were stuck. I wanted to stop guessing and start listening.", "steps": [["Listening first", "I wrote down everywhere people ask us questions: the forum, community Slack, support tickets, and whatever people ask me after a webinar."], ["Same question, different words", "Someone asks “how do I add auth?”, someone else asks “why can’t my team log in?”. Same problem. The agent groups those together so I can see what’s really going on."], ["Ranked, every week", "Every week it ranks the top topics and turns them into video ideas, with links back to the original questions so I can read them in people’s own words."]], "solved": "Content planning starts from evidence: a weekly, ranked view of the questions builders ask most, with every video idea traceable to its source.", "stack": [["Retool Agents", "retool"], ["Retool Workflows", "retool"], ["Claude", "claude"], ["Forum", "discourse"], ["Slack", "slack"]]},
    art:`<ol class="bars">${[['Most-asked topic', 92], ['Second topic', 71], ['Third topic', 54], ['Fourth topic', 38]].map(([l, w]) => `<li><span>${l}</span><i style="width:${w}%"></i></li>`).join('')}</ol>`},
   {kit:'Agent', t:'Script Doctor', d:'Turns a product spec into a 3-act tutorial script with a hook, learning objectives and B-roll notes.', io:['Product spec', '3-act tutorial script'],
+   story:{"problem": {"text": "Scripting was the slowest stage of production. Each new spec meant rebuilding a video’s structure from scratch before any writing began, followed by a week of review.", "pains": ["A full day spent shaping each script before the first line was written", "Inconsistent structure between videos slowed reviews down", "Less time for the part that matters most: voice and storytelling"]}, "result": {"text": "Every script starts from a proven structure.", "points": ["First drafts in a consistent hook, build and ship format", "Learning objectives and B-roll notes included from the start", "Faster, more focused reviews"]}, "why": "Scripts were always my slowest part. A spec would land and I’d spend a whole day just figuring out the shape of the video before writing a single line. Then a week of reviews. I wanted to skip straight to the fun part: making it sound like me.", "steps": [["Studying my best videos", "I went back to the tutorials that did the best and they all had the same bones: hook, build, ship."], ["Writing down the rules", "Hook in the first few seconds. Learning objectives up front. Every step something you can actually see on screen. B-roll notes for when the screen gets static."], ["Spec in, draft out", "Now the agent takes a product spec and gives me a 3-act draft in that exact shape."], ["Then I make it mine", "The draft is the skeleton. I rewrite every line so it sounds like me before it goes to review."]], "solved": "Scripts start from a proven structure instead of a blank page, which shortens drafting time and makes reviews faster and more consistent.", "stack": [["Retool Agents", "retool"], ["Claude", "claude"], ["Google Docs", "googledocs"], ["Asana", "asana"]]},
    art:`<ul class="acts"><li>Act I · Hook</li><li>Act II · Build</li><li>Act III · Ship</li></ul>`},
   {kit:'Tool', t:'B-roll Shotlist Generator', d:'Reads a script and outputs a shot-by-shot list of screen captures to record.', io:['Script', 'Shot-by-shot capture list'],
+   story:{"problem": {"text": "Missing shots were usually discovered during editing, which meant setting up and recording again. Most re-records came from forgotten captures, not failed takes.", "pains": ["Extra recording sessions for a single missing click", "Edits delayed while waiting on re-records", "No shared checklist between the script and the recording"]}, "result": {"text": "Recording sessions are complete the first time.", "points": ["A numbered shot list generated from the final script", "A checklist to follow while recording", "Fewer re-records and more predictable edit schedules"]}, "why": "You know that moment when you sit down to edit and realize you never recorded the one click that makes the whole step make sense? Back to recording. That happened way too often.", "steps": [["Why I kept re-recording", "Most of my re-records weren’t from takes going wrong. They were from shots I forgot."], ["Script to shot list", "The tool reads the final script and lists every screen capture I need, in order, numbered."], ["My recording checklist", "Each shot says what’s on screen and how long to hold it, so I tick them off as I record."]], "solved": "Recording sessions capture every required shot the first time, reducing re-recording and keeping edits on schedule.", "stack": [["Claude", "claude"], ["Google Docs", "googledocs"]]},
    art:`<div class="shots">${['01', '02', '03', '04'].map(n => `<b>${n}</b>`).join('')}</div>`},
   {kit:'Tool', t:'Demo Data Seeder', d:'Spins up realistic fake datasets in Retool Database, so every demo is recorded on believable data.', io:['Demo idea', 'Seeded Retool Database'],
+   story:{"problem": {"text": "Demos need data that looks real, but recording on customer data isn’t an option. Preparing believable sample data by hand took hours and still looked artificial.", "pains": ["Placeholder data (“Test User 1”) that undermined the demo", "Hours of manual entry before each recording", "No quick way to reset between takes"]}, "result": {"text": "Every demo runs on realistic, privacy-safe data.", "points": ["Related, believable records generated in minutes", "A one-step reset between takes", "No customer data ever appears on screen"]}, "why": "Nothing makes a demo look fake faster than “Test User 1” and “asdf”. But I can’t record on real customer data either, so I was hand-typing rows before every recording.", "steps": [["Believable > random", "Real-looking names, plans and numbers that actually make sense together make a demo feel like a real business."], ["Describe it, get a database", "I describe the app I’m about to record, and the tool creates the tables in Retool Database and fills them with data that fits."], ["Messed up a take? Reset", "If a take goes sideways, I re-seed and start clean."]], "solved": "Demos are recorded on realistic, privacy-safe data, and setup takes minutes instead of hours of manual entry.", "stack": [["Retool Database", "retool"], ["Claude", "claude"]]},
    art:`<table class="rows"><tr><th>id</th><th>name</th><th>plan</th></tr>${[['001', 'Maya R.', 'Team'], ['002', 'Leo K.', 'Business'], ['003', 'Ana P.', 'Free']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`},
-  {kit:'Skill', t:'Video Subtitler', d:'Turns any video or YouTube link into polished, timecoded subtitles, fully on-device. Whisper transcribes locally, then a cleanup pass keeps one line per cue, lines cues up with sentences and gets brand names right.', io:['Video or YouTube link', 'Clean .srt subtitles'], stack:['Claude Code skill', 'whisper.cpp', 'ffmpeg', 'yt-dlp', 'Python'],
+  {kit:'Skill', t:'Video Subtitler', d:'Turns any video or YouTube link into polished, timecoded subtitles, fully on-device. Whisper transcribes locally, then a cleanup pass keeps one line per cue, lines cues up with sentences and gets brand names right.', io:['Video or YouTube link', 'Clean .srt subtitles'],
+   story:{"problem": {"text": "Every video I publish needs subtitles. Most people watch on mute, and captions make tutorials accessible and searchable. But auto-generated captions were never usable as-is, so every upload turned into a manual cleanup session.", "pains": ["Product names and my own name consistently misspelled (“ReTool”, “Angelic Lavoy-Torres”)", "Sentences split across two captions, which makes them hard to follow", "Formatting noise: stray leading spaces, multi-line cues and inconsistent punctuation"]}, "result": {"text": "Subtitles are now a one-step part of publishing.", "points": ["Publish-ready .srt files in minutes, generated fully on-device with no API costs or uploads", "Consistent formatting on every video: one line per cue, sentence-aligned, correct product names", "A re-cut is a single rerun instead of re-timing captions by hand"]}, "credit": ["Keanan Koppenhaver", "https://claudecodeformarketers.com/blog/subtitle-videos-with-claude-code/"], "why": "I’ve been making a lot of videos lately, and subtitles are non-negotiable. Most people watch on mute. But every auto-caption tool gave me “ReTool”, sentences chopped in half, and my name as “Angelic Lavoy-Torres.” Every single time.", "steps": [["Found the skill", "Keanan Koppenhaver made a Claude Code skill that runs Whisper for you, right on your laptop. No API key, nothing leaves your computer. Honestly, a game changer."], ["Made it mine", "His version got me most of the way there. The rest was me fixing the same things over and over, so I wrote them down: Retool with a capital R, my name with no dash, no random spaces at the start of lines."], ["One sentence, one line", "What bugged me the most was a sentence getting split across two subtitles. So I added a step that re-splits the file so every sentence starts fresh."], ["A little energy", "It also adds exclamation points where I actually get excited, just a few, so the captions sound like me."]], "solved": "Publish-ready subtitles in minutes, produced entirely on-device. Every video ships with consistent formatting, correct product and name spelling, and captions that follow the flow of each sentence. A re-cut is a single rerun.", "stack": [["Claude Code", "claude"], ["whisper.cpp", "whisper"], ["ffmpeg", "ffmpeg"], ["yt-dlp", "youtube"], ["Python", "python"]], "get": {"href": "toolkit/video-subtitler.zip", "download": true, "label": "Download my version of the skill (.zip)", "note": "Unzip it into ~/.claude/skills/, then ask Claude Code to subtitle a video. Swap the example names in the prompt list for your own name and products.", "alt": ["Keanan’s original skill ↗", "https://claudecodeformarketers.com/blog/subtitle-videos-with-claude-code/"]}},
    art:`<pre class="srt"><b>12</b>\n<i>00:00:04,120 --> 00:00:06,880</i>\nHi! I'm Angelik Laboy Torres.\n\n<b>13</b>\n<i>00:00:06,880 --> 00:00:09,400</i>\nToday we're building in Retool.</pre>`},
-  {kit:'Skill', t:'Caption & Chapter Writer', d:'Generates YouTube chapters, the description and captions from a transcript.', io:['Transcript', 'Chapters, description, captions'],
-   art:`<ul class="chapters"><li><b>00:00</b> Intro</li><li><b>02:14</b> Setup</li><li><b>06:40</b> Build</li></ul>`},
   {kit:'Tool', t:'Launch Kit Packager', d:'Bundles a video, blog snippet, social copy and an enablement one-pager for every launch.', io:['Finished video', 'Launch kit'],
+   story:{"problem": {"text": "Publishing a video was only the start. Every launch also needed social copy, a short LinkedIn cut, a blog snippet and enablement material, usually requested separately and on short notice.", "pains": ["Assets created one at a time, from scratch", "Messaging drifting between channels", "Short timelines that left little room for review"]}, "result": {"text": "Launches ship complete and consistent.", "points": ["Drafts for every channel produced from the same source in one pass", "A single bundle for the team to review and publish together", "More reach for each video well beyond publish day"]}, "why": "A video isn’t done when it’s published. Every launch also needs the LinkedIn cut, social copy, a blog snippet and something sales can forward, and those used to show up one at a time, from scratch, usually with a week’s notice.", "steps": [["Following the video around", "I mapped everywhere a video goes after it ships: social, the blog, the forum, the sales library, onboarding."], ["One source, every format", "The tool takes the final video and script and drafts each piece in one go, so everything tells the same story."], ["Launch day, all together", "It all lands in one bundle so the team reviews and posts together instead of chasing pieces."]], "solved": "Launches ship complete and on message across every channel, extending each video’s reach well beyond publish day.", "stack": [["Retool Workflows", "retool"], ["Claude", "claude"], ["Google Docs", "googledocs"], ["Asana", "asana"]]},
    art:`<div class="chips">${['Video', 'Blog', 'Social', '1-pager'].map(n => `<b>${n}</b>`).join('')}</div>`}
 ];
 
@@ -445,8 +568,28 @@ const art = {
   demos:`<svg viewBox="0 0 400 250" fill="none" stroke="#fff" stroke-width="1.2"><rect x="50" y="30" width="300" height="190"/><path d="M50 56h300"/>${[0,1,2].map(i=>`<circle cx="${66+i*14}" cy="43" r="4"/>`).join('')}<rect x="70" y="76" width="90" height="124"/><path d="M180 82h150M180 100h120M180 118h140"/><rect x="180" y="140" width="150" height="60" fill="#fff" opacity=".12"/><path d="M262 166l26 54 8-22 22-8z" fill="#ff2b2b" stroke="none"/></svg>`,
   about:`<svg viewBox="0 0 400 500" fill="none" stroke="#fff" stroke-width="1"><circle cx="200" cy="250" r="160" opacity=".35"/><ellipse cx="200" cy="250" rx="160" ry="60" opacity=".25"/><ellipse cx="200" cy="250" rx="60" ry="160" opacity=".25"/>${Array.from({length:46},(_, i)=>{const a=i*2.4,r=150*Math.sqrt((i+.5)/46);return `<circle cx="${(200+r*Math.cos(a)).toFixed(1)}" cy="${(250+r*Math.sin(a)).toFixed(1)}" r="${i%7?2.2:4}" fill="${i%5?'#fff':'#ff2b2b'}" stroke="none"/>`}).join('')}</svg>`
 };
+/* toolkit picture: an editing timeline that cuts a video by itself, one tool at a time */
+const editRig = () => {
+  const wave = Array.from({length: 90}, (_, i) => 18 + Math.round(Math.abs(Math.sin(i * 1.7) * 52 + Math.sin(i * .43) * 24))).map(h => `<i style="height:${Math.min(h, 96)}%"></i>`).join('');
+  return `<div class="rig" data-rig aria-hidden="true">
+    <div class="rig-top">
+      <div class="rig-mon"><span class="rig-rec">● REC</span><span class="rig-tc">00:00:00:00</span><div class="rig-shot"><b class="rig-act">HOOK</b></div><p class="rig-cap">&nbsp;</p></div>
+      <ol class="rig-log"></ol>
+    </div>
+    <div class="rig-tl">
+      <div class="rig-ruler"><em style="left:2%">Intro</em><em style="left:34%">Setup</em><em style="left:66%">Build</em></div>
+      <div class="rig-tr"><span>V1</span><div class="rig-lane"><b style="left:1%;width:30%">Hook</b><b style="left:32%;width:33%">Build</b><b style="left:66%;width:32%">Ship</b></div></div>
+      <div class="rig-tr"><span>B</span><div class="rig-lane"><b class="g" style="left:10%;width:9%">01</b><b class="g" style="left:40%;width:10%">02</b><b class="g" style="left:55%;width:8%">03</b><b class="g" style="left:78%;width:11%">04</b></div></div>
+      <div class="rig-tr"><span>A1</span><div class="rig-lane rig-wave">${wave}</div></div>
+      <div class="rig-tr"><span>CC</span><div class="rig-lane">${Array.from({length: 11}, (_, i) => `<b class="c" style="left:${1 + i * 9}%;width:8%"></b>`).join('')}</div></div>
+      <div class="rig-cover"></div><div class="rig-head"></div>
+    </div>
+    <div class="rig-export"><span>Exporting</span><i></i><b>0%</b></div>
+  </div>`;
+};
 const pic = c => c.key === 'videos' ? `<div class="trio">${['meetings','japan','kitty-install'].map(n => `<video data-auto muted loop playsinline preload="metadata" poster="social/${n}.jpg" src="social/${n}.mp4"></video>`).join('')}</div>`
   : c.key === 'curriculum' || c.key === 'talks' ? `<div class="reel" data-set="${c.key}" aria-hidden="true"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div>`
+  : c.key === 'toolkit' ? editRig()
   : c.key === 'demos' ? `<video data-auto muted loop playsinline preload="metadata" poster="demos/nyc.jpg" src="demos/nyc.mp4"></video>`
   : c.ids.length
   ? `<div class="mosaic">${c.groups.flatMap(g => g.items).filter(i => i.id).slice(0, 4).map(it => `<div>${esc(it.t)}${img(it.id)}</div>`).join('')}</div>`
@@ -536,7 +679,7 @@ const card = (it, g) => {
   if (it.social) return `<div class="card social" role="button" tabindex="0" aria-label="Play ${esc(it.t)}" data-href="${it.post}" data-watch data-src="${it.v}.mp4"><div class="thumb"><video muted loop playsinline preload="metadata" poster="${it.v}.jpg" src="${it.v}.mp4"${it.fit ? ` style="object-fit:${it.fit}"` : ''}></video><span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="views">${[[it.views, it.yt ? 'YouTube' : 'LinkedIn'], [it.tiktok, 'TikTok']].filter(([n]) => n).map(([n, w]) => `<span><b>${short(n)}</b> ${w}</span>`).join('')}</p></div>`;
   if (it.demo) return `<article class="card demo${it.img ? ' still' : ''}"><div class="thumb">${it.img ? `<img src="${it.img}" alt="${esc(it.t)} screenshot" loading="lazy">` : `<video muted loop playsinline preload="metadata" poster="${it.poster}" src="${it.v}"${it.fit ? ` style="object-fit:${it.fit};background:#000"` : ''}></video>`}<span>${esc(it.sub)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><span class="links">${[[it.postLabel || 'Read the post ↗', it.post], ...(it.links || [])].map(([l, u]) => `<a class="more" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</span></article>`;
   if (it.event) return `<div class="card event"><div class="thumb${it.photo ? '' : ' mark'}">${it.photo ? `<img src="${it.photo}" alt="Angelik at ${esc(it.ev)}" loading="lazy">` : it.logo ? `<img class="logo" src="${it.logo}" alt="${esc(it.ev)} logo" loading="lazy">` : `<b>${esc(it.ev)}</b>`}<span>${it.photo ? esc(it.ev) : 'At the event'}</span></div><h4>${esc(it.t || it.ev)}</h4><p>${esc(it.t ? it.ev + ' · ' + it.when : it.when)}</p></div>`;
-  if (it.kit) return `<article class="card kit"><div class="thumb"><div class="art">${it.art}</div><span>${esc(it.kit)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><p class="io"><span>${esc(it.io[0])}</span><i>→</i><span>${esc(it.io[1])}</span></p>${it.stack ? `<p class="stack">${it.stack.map(x => `<span>${esc(x)}</span>`).join('')}</p>` : ''}</article>`;
+  if (it.kit) return `<article class="card kit${it.story ? ' has-story' : ''}"${it.story ? ` role="button" tabindex="0" data-kit="${esc(it.t)}" aria-label="Read how ${esc(it.t)} was built"` : ''}><div class="thumb"><div class="art">${it.art}</div><span>${esc(it.kit)}</span></div><h4>${esc(it.t)}</h4><p class="desc">${esc(it.d)}</p><p class="io"><span>${esc(it.io[0])}</span><i>→</i><span>${esc(it.io[1])}</span></p>${it.stack ? `<p class="stack">${it.stack.map(x => `<span>${esc(x)}</span>`).join('')}</p>` : ''}<p class="more-kit">${it.story ? 'Read how I built it →' : 'The full story is coming soon'}</p></article>`;
   if (it.ghost) return `<div class="card ghost"><div class="thumb">To be added</div><h4>${esc(it.t)}</h4></div>`;
   const url = it.id ? yt(it.id) : it.url;
   const sub = it.sub || (it.url ? 'Google Drive' : 'YouTube');
@@ -589,6 +732,120 @@ document.querySelectorAll('.reel').forEach(r => {
   setInterval(tick, 400); tick();
   if (r.dataset.set === 'talks') { const loop = () => { v.forEach(follow); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 });
+
+/* the editing timeline: playhead sweeps, tracks fill in, each tool logs as it runs, then it exports */
+const rigSteps = [
+  [.00, 'Community Signal Radar', 'picked: “how do I add auth?”', 'HOOK', ''],
+  [.12, 'Script Doctor', '3-act script drafted', 'HOOK', 'Hi! I’m Angelik Laboy Torres.'],
+  [.26, 'B-roll Shotlist', '4 shots to capture', 'BUILD', 'Today we’re building in Retool.'],
+  [.40, 'Demo Data Seeder', 'demo data seeded', 'BUILD', 'First, let’s connect our data.'],
+  [.58, 'Video Subtitler', 'captions cleaned up', 'SHIP', 'And that’s it, we shipped it!'],
+  [.80, 'Launch Kit', 'video · blog · social · 1-pager', 'SHIP', 'Now it’s your turn to try it out!']];
+document.querySelectorAll('[data-rig]').forEach(r => {
+  const log = r.querySelector('.rig-log'), act = r.querySelector('.rig-act'), cap = r.querySelector('.rig-cap'), tc = r.querySelector('.rig-tc'), pct = r.querySelector('.rig-export b');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, RUN = 11000, EXP = 2600;
+  let t0 = null, k = -1, last = 0;
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!shown(r)) { t0 = null; return; }
+    if (t0 === null) t0 = now - last;
+    const t = calm ? RUN : now - t0; last = t;
+    const p = Math.min(1, t / RUN);
+    r.style.setProperty('--p', (p * 100) + '%'); r.style.setProperty('--pp', p);
+    const sec = p * 402, ff = Math.floor((sec % 1) * 24);
+    tc.textContent = `00:${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}:${String(ff).padStart(2, '0')}`;
+    while (k + 1 < rigSteps.length && p >= rigSteps[k + 1][0]) {
+      k++; const [, name, what, a, c] = rigSteps[k];
+      log.insertAdjacentHTML('beforeend', `<li><i>✓</i> <b>${name}</b> ${what}</li>`);
+      while (log.children.length > 5) log.firstElementChild.remove();
+      if (act.textContent !== a) { act.classList.add('swap'); setTimeout(() => { act.textContent = a; act.classList.remove('swap'); }, 250); }
+      cap.innerHTML = c ? `<span>${c}</span>` : '&nbsp;';
+    }
+    if (t >= RUN) {
+      r.classList.add('exporting', 'paused');
+      const e = Math.min(1, (t - RUN) / (EXP * .7));
+      r.style.setProperty('--e', (e * 100) + '%'); pct.textContent = e < 1 ? Math.round(e * 100) + '%' : 'Published ✓';
+      if (e >= 1) { r.classList.add('done'); act.textContent = 'SHIPPED'; }
+      if (!calm && t >= RUN + EXP) { t0 = now; last = 0; k = -1; log.innerHTML = ''; r.classList.remove('exporting', 'paused', 'done'); cap.innerHTML = '&nbsp;'; act.textContent = 'HOOK'; }
+    }
+  };
+  requestAnimationFrame(frame);
+});
+
+/* little line icons for the build steps, picked from what each step is about */
+const stepIcons = {
+  search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+  film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/>',
+  db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  rocket: '<path d="M12 15l-3-3c1-4 4-8 10-9-1 6-5 9-9 10z"/><path d="M9 12l-4 1 2-4h4M12 15l-1 4 4-2v-4"/>',
+  cc: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'
+};
+const stepIcon = (h, d = '') => {
+  const m = [[/rank|week|group|same question|every format/i, 'layers'], [/chapter|transcript|video|film/i, 'film'], [/shot|record|checklist/i, 'list'], [/caption|subtitle|sentence|line/i, 'cc'], [/search|question|listen|found|studying|notice/i, 'search'], [/write|rule|script|draft|mine|voice|rewrite/i, 'pen'], [/data|database|seed|table|reset/i, 'db'], [/launch|ship|bundle|paste|go/i, 'rocket'], [/believ|energy|excite/i, 'spark']];
+  const k = (m.find(([r]) => r.test(h)) || m.find(([r]) => r.test(d)) || [0, 'spark'])[1];
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${stepIcons[k]}</svg>`;
+};
+/* build timeline: the line draws itself as you scroll the case study, and each step pops in when the line reaches it */
+let vtStop = null;
+const initVt = el => {
+  if (vtStop) vtStop();
+  if (!el) return;
+  const items = [...el.querySelectorAll('.vt-item, .vt-end')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--vp', '100%'); items.forEach(i => i.classList.add('in')); return; }
+  const update = () => {
+    const r = el.getBoundingClientRect(), line = innerHeight * .62;
+    const fill = Math.max(0, Math.min(r.height, line - r.top));
+    el.style.setProperty('--vp', fill + 'px');
+    items.forEach(it => { const d = it.querySelector('.vt-dot').getBoundingClientRect(); it.classList.toggle('in', d.top + d.height / 2 <= line); });
+  };
+  let raf = 0; const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+  sheet.addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll);
+  vtStop = () => { sheet.removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+  update();
+};
+
+/* toolkit case studies open in a sheet that eases in and out, like the player */
+const sheet = document.getElementById('sheet'), sheetBody = document.getElementById('sheetBody');
+let sheetBack = null, sheetClosing = false;
+const openSheet = it => {
+  const st = it.story;
+  sheetBody.innerHTML = `${st.draft ? '<p class="draftnote">Draft: based on your Video Strategy doc. Check the steps and the stack before this goes live.</p>' : ''}<span class="kind">${esc(it.kit)} · Toolkit</span><h2>${esc(it.t)}</h2>${st.credit ? `<p class="credit">Built on <a href="${st.credit[1]}" target="_blank" rel="noopener">${esc(st.credit[0])}’s skill ↗</a></p>` : ''}
+    <div class="sheet-hero kit"><div class="art">${it.art}</div></div>
+    <h3>The problem</h3><p class="lead">${esc(st.problem.text)}</p>
+    <ul class="pts pain">${st.problem.pains.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <blockquote class="pull"><p>${esc(st.why)}</p><cite>In my words</cite></blockquote>
+    <h3>How it came about</h3>
+    <ol class="vt" data-vt>${st.steps.map(([h, d], i) => `<li class="vt-item ${i % 2 ? 'r' : 'l'}"><span class="vt-dot"><span>${pad(i + 1)}</span></span><div class="vt-card" tabindex="0"><i class="vt-tape" aria-hidden="true"></i><span class="vt-ic" aria-hidden="true">${stepIcon(h, d)}</span><span class="vt-k">Step ${pad(i + 1)}</span><b><mark>${esc(h)}</mark></b><p>${esc(d)}</p></div></li>`).join('')}<li class="vt-end" aria-hidden="true"><span class="vt-dot"></span><span class="vt-stamp">Shipped</span></li></ol>
+    <h3>The result</h3><p class="lead">${esc(st.result.text)}</p>
+    <ul class="pts win">${st.result.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Tech stack</h3><p class="stack logos">${st.stack.map(([n, ic]) => `<span><img src="logos/stack/${ic}.svg" alt="">${esc(n)}</span>`).join('')}</p>
+    ${st.get ? `<div class="get"><a href="${st.get.href}"${st.get.download ? ' download' : ' target="_blank" rel="noopener"'}>${esc(st.get.label)}${st.get.download ? ' ↓' : ''}</a><small>${esc(st.get.note)}</small>${st.get.alt ? `<a class="alt" href="${st.get.alt[1]}" target="_blank" rel="noopener">${esc(st.get.alt[0])}</a>` : ''}</div>` : ''}`;
+  sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
+  initVt(sheetBody.querySelector('[data-vt]'));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sheet.animate([{opacity: 0}, {opacity: 1}], {duration: 380, easing: 'ease-out'});
+    sheet.querySelector('.sheetbox').animate([{opacity: 0, transform: 'translateY(30px) scale(.97)'}, {opacity: 1, transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)'});
+  }
+  sheet.querySelector('.sheetx').focus({preventScroll: true});
+};
+const closeSheet = () => {
+  if (vtStop) vtStop();
+  if (!sheet.classList.contains('on') || sheetClosing) return;
+  const done = () => { sheetClosing = false; sheet.classList.remove('on'); sheet.getAnimations({subtree: true}).forEach(a => a.cancel()); document.body.style.overflow = ''; sheetBack && sheetBack.focus({preventScroll: true}); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  sheetClosing = true;
+  sheet.querySelector('.sheetbox').animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'scale(.95)'}], {duration: 380, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'});
+  sheet.animate([{opacity: 1}, {opacity: 0}], {duration: 420, easing: 'ease-in-out', fill: 'forwards'}).onfinish = done;
+};
+document.addEventListener('click', e => { const c = e.target.closest('.kit.has-story[data-kit]'); if (!c) return; const it = kitItems.find(x => x.t === c.dataset.kit); if (it) { sheetBack = c; openSheet(it); } });
+document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.kit.has-story[data-kit]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } if (e.key === 'Escape') closeSheet(); });
+sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('.sheetx')) closeSheet(); });
 
 /* demos: play on hover (in view on touch screens); the home slide's demo plays while its slide is showing */
 const shown = el => !!el.getClientRects().length && !el.closest('.slide:not(.on)') && !(el.closest('.page') && !el.closest('.page.on'));
@@ -773,9 +1030,12 @@ document.addEventListener('click', e => {
   e.preventDefault();
   const h = a.getAttribute('href').slice(1);
   route(h);
-  try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (_) {}
+  /* keep the address bar clean: no #section in the URL */
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
 });
 route(undefined, false);
+/* an old #section link still opens that section, then the hash is dropped from the URL */
+if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
 
 }
 </script>
